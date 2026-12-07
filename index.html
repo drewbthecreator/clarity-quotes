@@ -116,7 +116,7 @@
     pointer-events:none;
     z-index:1;
   }
-  #card > *:not(#grain):not(#specks){ position:relative; z-index:2; }
+  #card > *:not(#grain):not(#specks):not(#card-wordmark):not(#card-handle){ position:relative; z-index:2; }
   #quote-text{
     font-family: var(--theme-font);
     font-weight:400;
@@ -146,17 +146,19 @@
   }
   #quote-credit{
     font-family:'Reenie Beanie', cursive;
-    font-size:22px;
+    font-size:17px;
     color:var(--theme-credit);
     text-align:left;
     font-style:normal;
     letter-spacing:0.02em;
-    margin-top:64px;
+    margin-top:24px;
+    opacity:0.8;
+    filter:brightness(0.7);
   }
   #card-handle{
     position:absolute;
-    right:16px;
-    bottom:12px;
+    right:14px;
+    bottom:6px;
     font-size:10px;
     letter-spacing:0.08em;
     color:var(--theme-credit);
@@ -170,10 +172,10 @@
     color:#8C958F;
   }
   #card-wordmark{
-    position:fixed;
+    position:absolute;
     left:0;
     right:0;
-    bottom:env(safe-area-inset-bottom,10px);
+    bottom:14px;
     text-align:center;
     font-family:'Reenie Beanie', cursive;
     font-size:32px;
@@ -181,7 +183,7 @@
     color:var(--vintage);
     opacity:1;
     pointer-events:none;
-    z-index:15;
+    z-index:3;
   }
   .theme-switch{
     display:flex;
@@ -376,10 +378,9 @@
     <p id="quote-text">Loading…</p>
     <div id="quote-credit"></div>
     <div id="card-handle">@drewxbrown</div>
+    <div id="card-wordmark">x</div>
   </div>
 </main>
-
-<div id="card-wordmark">@clarity.with.drew.brown</div>
 
 <div class="controls">
   <div class="theme-switch" id="theme-switch">
@@ -553,10 +554,6 @@
     if (!current) return;
     const originalLabel = shareBtn.textContent;
     shareBtn.textContent = '…';
-    const wordmarkClone = cardWordmark.cloneNode(true);
-    wordmarkClone.removeAttribute('id');
-    wordmarkClone.style.cssText = 'position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:\'Reenie Beanie\',cursive;font-size:32px;letter-spacing:0.02em;color:var(--vintage);opacity:1;';
-    card.appendChild(wordmarkClone);
     try {
       const canvas = await html2canvas(card, {
         backgroundColor: '#0a0a0a',
@@ -582,8 +579,6 @@
       } else {
         shareBtn.textContent = originalLabel;
       }
-    } finally {
-      wordmarkClone.remove();
     }
     setTimeout(() => shareBtn.textContent = originalLabel, 1400);
   };
