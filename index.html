@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
@@ -26,6 +26,16 @@
     --warm-white:#EDE7E0;
     --vintage:#B5451F;
     --vintage-dark:#8F3717;
+    --theme-bg:#0a0a0a;
+    --theme-text:#F3EFE8;
+    --theme-credit:#5B564C;
+    --theme-font: 'Instrument Serif', Georgia, serif;
+  }
+  #card[data-theme="color"]{
+    --theme-bg:#1C2B47;
+    --theme-text:#E8C454;
+    --theme-credit:#B89A52;
+    --theme-font: 'Archivo Black', Georgia, serif;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;}
@@ -61,12 +71,12 @@
     width:100%;
     max-width:420px;
     aspect-ratio:4/5;
-    background:#0a0a0a;
+    background:var(--theme-bg);
     border-radius:4px;
     padding:48px 40px;
     text-align:center;
     box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
-    transition:opacity 0.18s ease, transform 0.18s ease;
+    transition:opacity 0.18s ease, transform 0.18s ease, background 0.25s ease;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -95,15 +105,26 @@
     75%{transform:translate(-3%,-2%);}
     100%{transform:translate(0,0);}
   }
-  #card > *:not(#grain){ position:relative; z-index:2; }
+  #specks{
+    position:absolute;
+    inset:-20%;
+    width:140%;
+    height:140%;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  22 0 0 0 -20'/></filter><rect width='100%25' height='100%25' filter='url(%23s)'/></svg>");
+    opacity:0.55;
+    mix-blend-mode:screen;
+    pointer-events:none;
+    z-index:1;
+  }
+  #card > *:not(#grain):not(#specks){ position:relative; z-index:2; }
   #quote-text{
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--theme-font);
     font-weight:400;
     font-style:normal;
     font-size:32px;
     line-height:1.08;
     letter-spacing:-0.03em;
-    color:#F3EFE8;
+    color:var(--theme-text);
     margin:0;
     transform:scaleY(1.12);
     transform-origin:center;
@@ -111,13 +132,21 @@
   #quote-text em{
     font-style:italic;
   }
+  #card[data-theme="color"] #quote-text{
+    transform:scaleY(1);
+    letter-spacing:-0.01em;
+  }
+  #card[data-theme="color"] #quote-text em{
+    font-style:normal;
+    color:var(--vintage);
+  }
   #quote-credit{
     font-family:'Reenie Beanie', cursive;
     font-size:22px;
-    color:#5B564C;
+    color:var(--theme-credit);
     font-style:normal;
     letter-spacing:0.02em;
-    margin-top:18px;
+    margin-top:64px;
   }
   #quote-category{
     font-size:11px;
@@ -139,6 +168,29 @@
     pointer-events:none;
     z-index:15;
   }
+  .theme-switch{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:4px;
+  }
+  .theme-swatch{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    padding:0;
+    border:2px solid transparent;
+    cursor:pointer;
+    background:none;
+  }
+  .theme-swatch .sw-a, .theme-swatch .sw-b{ flex:1 1 50%; }
+  .theme-swatch[data-theme="mono"] .sw-a{ background:#0a0a0a; }
+  .theme-swatch[data-theme="mono"] .sw-b{ background:#F3EFE8; }
+  .theme-swatch[data-theme="color"] .sw-a{ background:#1C2B47; }
+  .theme-swatch[data-theme="color"] .sw-b{ background:#E8C454; }
+  .theme-swatch.active{ border-color:var(--vintage); }
   .controls{
     display:flex;
     flex-direction:column;
@@ -305,6 +357,7 @@
 <main>
   <div id="card">
     <div id="grain"></div>
+    <div id="specks"></div>
     <p id="quote-text">Loading…</p>
     <div id="quote-credit"></div>
   </div>
@@ -313,6 +366,10 @@
 <div id="card-wordmark">@clarity.with.drew.brown</div>
 
 <div class="controls">
+  <div class="theme-switch" id="theme-switch">
+    <button class="theme-swatch" data-theme="mono" title="Black &amp; White"><span class="sw-a"></span><span class="sw-b"></span></button>
+    <button class="theme-swatch" data-theme="color" title="Blue &amp; Gold"><span class="sw-a"></span><span class="sw-b"></span></button>
+  </div>
   <div class="filters" id="filters"></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
@@ -602,6 +659,21 @@
       });
     }).catch(() => {});
   }
+
+  const themeSwitch = document.getElementById('theme-switch');
+  function applyTheme(theme) {
+    card.dataset.theme = theme;
+    localStorage.setItem('clarity-theme', theme);
+    themeSwitch.querySelectorAll('.theme-swatch').forEach((b) => {
+      b.classList.toggle('active', b.dataset.theme === theme);
+    });
+  }
+  themeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.theme-swatch');
+    if (!btn) return;
+    applyTheme(btn.dataset.theme);
+  });
+  applyTheme(localStorage.getItem('clarity-theme') || 'mono');
 
   buildFilters();
   newQuote();
