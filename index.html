@@ -29,24 +29,28 @@
     --theme-bg:#0a0a0a;
     --theme-text:#F3EFE8;
     --theme-credit:#5B564C;
+    --theme-accent:#B5451F;
     --theme-font: 'Instrument Serif', Georgia, serif;
   }
   #card[data-theme="mono-inverse"]{
     --theme-bg:#F2EDE4;
     --theme-text:#1A1A1A;
     --theme-credit:#6B655A;
+    --theme-accent:#8F3717;
     --theme-font: 'Instrument Serif', Georgia, serif;
   }
   #card[data-theme="color"]{
     --theme-bg:#272A5F;
     --theme-text:#E8CE94;
     --theme-credit:#C7A94F;
+    --theme-accent:#C7A94F;
     --theme-font: 'Archivo Black', Georgia, serif;
   }
   #card[data-theme="color-inverse"]{
     --theme-bg:#E8CE94;
     --theme-text:#272A5F;
     --theme-credit:#55588F;
+    --theme-accent:#55588F;
     --theme-font: 'Archivo Black', Georgia, serif;
   }
   *{box-sizing:border-box;}
@@ -172,9 +176,11 @@
     position:absolute;
     right:14px;
     bottom:24px;
-    font-size:12px;
-    letter-spacing:0.08em;
-    color:var(--vintage);
+    font-family:'Reenie Beanie', cursive;
+    font-size:18px;
+    font-weight:400;
+    letter-spacing:0.02em;
+    color:var(--theme-accent);
     opacity:0.55;
     text-align:right;
   }
@@ -193,7 +199,7 @@
     font-family:'Reenie Beanie', cursive;
     font-size:32px;
     letter-spacing:0.02em;
-    color:var(--vintage);
+    color:var(--theme-accent);
     opacity:1;
     pointer-events:none;
     z-index:3;
@@ -551,80 +557,97 @@
     updateSaveBtn();
   };
 
-  function showSavePreview(dataUrl, blob, fileName) {
+  let overlayOriginalParent = null;
+  let overlayOriginalNext = null;
+
+  function closeCardOverlay() {
+    const overlay = document.getElementById('card-overlay');
+    if (!overlay) return;
+    if (overlayOriginalParent) {
+      overlayOriginalParent.insertBefore(card, overlayOriginalNext);
+    }
+    overlay.remove();
+  }
+
+  async function openCardOverlay() {
+    if (!current || document.getElementById('card-overlay')) return;
+
     const overlay = document.createElement('div');
+    overlay.id = 'card-overlay';
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px;';
-    const img = document.createElement('img');
-    img.src = dataUrl;
-    img.style.cssText = 'max-width:90vw;max-height:70vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
+
+    const stage = document.createElement('div');
+    stage.style.cssText = 'width:90vw;max-width:420px;';
+    overlay.appendChild(stage);
+
+    overlayOriginalParent = card.parentNode;
+    overlayOriginalNext = card.nextSibling;
+    stage.appendChild(card);
+
     const hint = document.createElement('div');
-    hint.textContent = 'Press and hold the image, then tap "Add to Photos" or "Save Image" — or just take a screenshot.';
+    hint.textContent = 'Take a screenshot to save this quote.';
     hint.style.cssText = 'color:#EDE7E0;font-family:sans-serif;font-size:14px;text-align:center;max-width:320px;';
+
     const btnRow = document.createElement('div');
     btnRow.style.cssText = 'display:flex;gap:12px;';
-    if (navigator.share) {
-      const shareAction = document.createElement('button');
-      shareAction.textContent = 'Share / Save';
-      shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;';
-      shareAction.onclick = async () => {
-        try {
-          const file = new File([blob], fileName, { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file] });
-          }
-        } catch (e) {
-          console.error('Share failed:', e);
-        }
-      };
-      btnRow.appendChild(shareAction);
-    }
     const closeBtn = document.createElement('button');
     closeBtn.textContent = 'Close';
     closeBtn.style.cssText = 'padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#EDE7E0;font-size:14px;';
-    closeBtn.onclick = () => overlay.remove();
+    closeBtn.onclick = () => closeCardOverlay();
     btnRow.appendChild(closeBtn);
-    overlay.appendChild(img);
+
     overlay.appendChild(hint);
     overlay.appendChild(btnRow);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCardOverlay(); });
     document.body.appendChild(overlay);
-  }
 
-  let exporting = false;
-  async function exportAndShowImage(onDone) {
-    if (!current || exporting) return;
-    exporting = true;
+    // Opportunistically upgrade to a real saveable image in the background.
+    // If this fails or is slow, the live card above still works for a screenshot.
     try {
       const bg = getComputedStyle(card).backgroundColor || '#0a0a0a';
-      const canvas = await html2canvas(card, {
-        backgroundColor: bg,
-        scale: 3,
-        useCORS: true,
-      });
+      const canvasPromise = html2canvas(card, { backgroundColor: bg, scale: 2, allowTaint: true });
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 6000));
+      const canvas = await Promise.race([canvasPromise, timeout]);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('no blob');
-      const fileName = `clarity-quote-${Date.now()}.png`;
       const dataUrl = canvas.toDataURL('image/png');
-      showSavePreview(dataUrl, blob, fileName);
-      if (onDone) onDone(true);
+      const fileName = `clarity-quote-${Date.now()}.png`;
+
+      if (!document.getElementById('card-overlay')) return; // closed before this finished
+
+      const img = document.createElement('img');
+      img.src = dataUrl;
+      img.style.cssText = 'width:100%;max-width:420px;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,0.5);display:block;';
+      stage.replaceChild(img, card);
+
+      hint.textContent = 'Press and hold the image, then tap "Add to Photos" or "Save Image".';
+
+      if (navigator.share) {
+        const shareAction = document.createElement('button');
+        shareAction.textContent = 'Share / Save';
+        shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;';
+        shareAction.onclick = async () => {
+          try {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file] });
+            }
+          } catch (e) {
+            console.error('Share failed:', e);
+          }
+        };
+        btnRow.insertBefore(shareAction, btnRow.firstChild);
+      }
     } catch (err) {
-      console.error('Save/share failed:', err);
-      if (onDone) onDone(false);
+      console.error('Image export failed, screenshot fallback remains available:', err);
     }
-    exporting = false;
   }
 
   card.style.cursor = 'pointer';
   card.title = 'Tap to view full size and save';
-  card.addEventListener('click', () => exportAndShowImage());
+  card.addEventListener('click', openCardOverlay);
 
-  shareBtn.onclick = async () => {
-    const originalLabel = shareBtn.textContent;
-    shareBtn.textContent = '…';
-    await exportAndShowImage((ok) => {
-      shareBtn.textContent = ok ? '✓' : '!';
-    });
-    setTimeout(() => shareBtn.textContent = originalLabel, 1400);
-  };
+  shareBtn.onclick = openCardOverlay;
 
   document.getElementById('refresh-btn').onclick = newQuote;
 
