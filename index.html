@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
@@ -112,10 +112,12 @@
     font-style:italic;
   }
   #quote-credit{
-    font-size:13px;
+    font-family:'Reenie Beanie', cursive;
+    font-size:22px;
     color:#5B564C;
-    font-style:italic;
+    font-style:normal;
     letter-spacing:0.02em;
+    margin-top:18px;
   }
   #quote-category{
     font-size:11px;
@@ -129,10 +131,11 @@
     right:0;
     bottom:env(safe-area-inset-bottom,10px);
     text-align:center;
-    font-size:11px;
-    letter-spacing:0.1em;
-    color:var(--eucalyptus-mid);
-    opacity:0.8;
+    font-family:'Reenie Beanie', cursive;
+    font-size:32px;
+    letter-spacing:0.02em;
+    color:var(--vintage);
+    opacity:1;
     pointer-events:none;
     z-index:15;
   }
@@ -338,9 +341,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
   // Edit this to your real Instagram handle:
-  const IG_HANDLE = '@drewxbrown';
   const cardWordmark = document.getElementById('card-wordmark');
-  cardWordmark.textContent = IG_HANDLE;
+  cardWordmark.textContent = 'x';
 
   const quoteText = document.getElementById('quote-text');
   const quoteCredit = document.getElementById('quote-credit');
@@ -480,7 +482,7 @@
     shareBtn.textContent = '…';
     const wordmarkClone = cardWordmark.cloneNode(true);
     wordmarkClone.removeAttribute('id');
-    wordmarkClone.style.cssText = 'position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;letter-spacing:0.1em;color:var(--eucalyptus-mid);opacity:0.8;';
+    wordmarkClone.style.cssText = 'position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:\'Reenie Beanie\',cursive;font-size:32px;letter-spacing:0.02em;color:var(--vintage);opacity:1;';
     card.appendChild(wordmarkClone);
     try {
       const canvas = await html2canvas(card, {
