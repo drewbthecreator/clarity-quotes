@@ -96,7 +96,6 @@
     mix-blend-mode:overlay;
     pointer-events:none;
     z-index:1;
-    animation:grain-shift 1.2s steps(4) infinite;
   }
   @keyframes grain-shift{
     0%{transform:translate(0,0);}
@@ -158,11 +157,11 @@
   #card-handle{
     position:absolute;
     right:14px;
-    bottom:6px;
+    bottom:24px;
     font-size:10px;
     letter-spacing:0.08em;
-    color:var(--theme-credit);
-    opacity:0.75;
+    color:var(--vintage);
+    opacity:1;
     text-align:right;
   }
   #quote-category{
@@ -391,7 +390,7 @@
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
     <button class="action" id="refresh-btn">New Quote</button>
-    <button class="action" id="share-btn" style="flex:0 0 56px; background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Copy for Instagram">⇪</button>
+    <button class="action" id="share-btn" style="flex:0 0 56px; background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Save image">⇪</button>
   </div>
 </div>
 
@@ -472,7 +471,8 @@
 
   function render(q) {
     quoteText.innerHTML = emphasize(q.text);
-    quoteCredit.textContent = q.credit ? ('— ' + q.credit) : '';
+    const showCredit = q.credit && q.credit !== '@drewxbrown';
+    quoteCredit.textContent = showCredit ? ('— ' + q.credit) : '';
     updateSaveBtn();
   }
 
@@ -531,22 +531,41 @@
     updateSaveBtn();
   };
 
-  function showSavePreview(dataUrl) {
+  function showSavePreview(dataUrl, blob, fileName) {
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px;';
     const img = document.createElement('img');
     img.src = dataUrl;
     img.style.cssText = 'max-width:90vw;max-height:70vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
     const hint = document.createElement('div');
-    hint.textContent = 'Press and hold the image, then tap "Add to Photos" or "Save Image"';
+    hint.textContent = 'Press and hold the image, then tap "Add to Photos" or "Save Image" — or just take a screenshot.';
     hint.style.cssText = 'color:#EDE7E0;font-family:sans-serif;font-size:14px;text-align:center;max-width:320px;';
+    const btnRow = document.createElement('div');
+    btnRow.style.cssText = 'display:flex;gap:12px;';
+    if (navigator.share) {
+      const shareAction = document.createElement('button');
+      shareAction.textContent = 'Share / Save';
+      shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;';
+      shareAction.onclick = async () => {
+        try {
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+          }
+        } catch (e) {
+          console.error('Share failed:', e);
+        }
+      };
+      btnRow.appendChild(shareAction);
+    }
     const closeBtn = document.createElement('button');
     closeBtn.textContent = 'Close';
     closeBtn.style.cssText = 'padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#EDE7E0;font-size:14px;';
     closeBtn.onclick = () => overlay.remove();
+    btnRow.appendChild(closeBtn);
     overlay.appendChild(img);
     overlay.appendChild(hint);
-    overlay.appendChild(closeBtn);
+    overlay.appendChild(btnRow);
     document.body.appendChild(overlay);
   }
 
@@ -555,30 +574,21 @@
     const originalLabel = shareBtn.textContent;
     shareBtn.textContent = '…';
     try {
+      const bg = getComputedStyle(card).backgroundColor || '#0a0a0a';
       const canvas = await html2canvas(card, {
-        backgroundColor: '#0a0a0a',
+        backgroundColor: bg,
         scale: 3,
         useCORS: true,
       });
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('no blob');
       const fileName = `clarity-quote-${Date.now()}.png`;
-      const file = new File([blob], fileName, { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file] });
-      } else {
-        const dataUrl = canvas.toDataURL('image/png');
-        showSavePreview(dataUrl);
-      }
+      const dataUrl = canvas.toDataURL('image/png');
+      showSavePreview(dataUrl, blob, fileName);
       shareBtn.textContent = '✓';
     } catch (err) {
       console.error('Save/share failed:', err);
-      if (err && err.name !== 'AbortError') {
-        shareBtn.textContent = '!';
-      } else {
-        shareBtn.textContent = originalLabel;
-      }
+      shareBtn.textContent = '!';
     }
     setTimeout(() => shareBtn.textContent = originalLabel, 1400);
   };
