@@ -31,10 +31,22 @@
     --theme-credit:#5B564C;
     --theme-font: 'Instrument Serif', Georgia, serif;
   }
+  #card[data-theme="mono-inverse"]{
+    --theme-bg:#F2EDE4;
+    --theme-text:#1A1A1A;
+    --theme-credit:#6B655A;
+    --theme-font: 'Instrument Serif', Georgia, serif;
+  }
   #card[data-theme="color"]{
     --theme-bg:#272A5F;
     --theme-text:#E8CE94;
-    --theme-credit:#8A7649;
+    --theme-credit:#C7A94F;
+    --theme-font: 'Archivo Black', Georgia, serif;
+  }
+  #card[data-theme="color-inverse"]{
+    --theme-bg:#E8CE94;
+    --theme-text:#272A5F;
+    --theme-credit:#55588F;
     --theme-font: 'Archivo Black', Georgia, serif;
   }
   *{box-sizing:border-box;}
@@ -132,11 +144,13 @@
   #quote-text em{
     font-style:italic;
   }
-  #card[data-theme="color"] #quote-text{
+  #card[data-theme="color"] #quote-text,
+  #card[data-theme="color-inverse"] #quote-text{
     transform:scaleY(1);
     letter-spacing:-0.01em;
   }
-  #card[data-theme="color"] #quote-text em{
+  #card[data-theme="color"] #quote-text em,
+  #card[data-theme="color-inverse"] #quote-text em{
     font-style:normal;
     color:inherit;
     text-decoration:underline;
@@ -150,7 +164,7 @@
     text-align:left;
     font-style:normal;
     letter-spacing:0.02em;
-    margin-top:24px;
+    margin-top:16px;
     opacity:0.8;
     filter:brightness(0.7);
   }
@@ -204,8 +218,12 @@
   .theme-swatch .sw-a, .theme-swatch .sw-b{ flex:1 1 50%; }
   .theme-swatch[data-theme="mono"] .sw-a{ background:#0a0a0a; }
   .theme-swatch[data-theme="mono"] .sw-b{ background:#F3EFE8; }
+  .theme-swatch[data-theme="mono-inverse"] .sw-a{ background:#F2EDE4; }
+  .theme-swatch[data-theme="mono-inverse"] .sw-b{ background:#1A1A1A; }
   .theme-swatch[data-theme="color"] .sw-a{ background:#272A5F; }
   .theme-swatch[data-theme="color"] .sw-b{ background:#E8CE94; }
+  .theme-swatch[data-theme="color-inverse"] .sw-a{ background:#E8CE94; }
+  .theme-swatch[data-theme="color-inverse"] .sw-b{ background:#272A5F; }
   .theme-swatch.active{ border-color:var(--vintage); }
   .controls{
     display:flex;
@@ -384,7 +402,9 @@
 <div class="controls">
   <div class="theme-switch" id="theme-switch">
     <button class="theme-swatch" data-theme="mono" title="Black &amp; White"><span class="sw-a"></span><span class="sw-b"></span></button>
+    <button class="theme-swatch" data-theme="mono-inverse" title="Off-White &amp; Black"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="color" title="Blue &amp; Gold"><span class="sw-a"></span><span class="sw-b"></span></button>
+    <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
   <div class="filters" id="filters"></div>
   <div class="buttons">
@@ -569,10 +589,10 @@
     document.body.appendChild(overlay);
   }
 
-  shareBtn.onclick = async () => {
-    if (!current) return;
-    const originalLabel = shareBtn.textContent;
-    shareBtn.textContent = '…';
+  let exporting = false;
+  async function exportAndShowImage(onDone) {
+    if (!current || exporting) return;
+    exporting = true;
     try {
       const bg = getComputedStyle(card).backgroundColor || '#0a0a0a';
       const canvas = await html2canvas(card, {
@@ -585,11 +605,24 @@
       const fileName = `clarity-quote-${Date.now()}.png`;
       const dataUrl = canvas.toDataURL('image/png');
       showSavePreview(dataUrl, blob, fileName);
-      shareBtn.textContent = '✓';
+      if (onDone) onDone(true);
     } catch (err) {
       console.error('Save/share failed:', err);
-      shareBtn.textContent = '!';
+      if (onDone) onDone(false);
     }
+    exporting = false;
+  }
+
+  card.style.cursor = 'pointer';
+  card.title = 'Tap to view full size and save';
+  card.addEventListener('click', () => exportAndShowImage());
+
+  shareBtn.onclick = async () => {
+    const originalLabel = shareBtn.textContent;
+    shareBtn.textContent = '…';
+    await exportAndShowImage((ok) => {
+      shareBtn.textContent = ok ? '✓' : '!';
+    });
     setTimeout(() => shareBtn.textContent = originalLabel, 1400);
   };
 
