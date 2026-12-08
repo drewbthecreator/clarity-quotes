@@ -280,36 +280,54 @@
     color:var(--warm-white);
     border-color:var(--vintage);
   }
+  .section-toggle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:none;
+    border:none;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--eucalyptus-mid);
+    cursor:pointer;
+    padding:4px 0;
+  }
+  .section-toggle .chevron{
+    font-size:10px;
+    transition:transform 0.15s ease;
+  }
+  .section-toggle.open .chevron{
+    transform:rotate(180deg);
+  }
   .font-size-row{
     display:flex;
     align-items:center;
-    gap:14px;
+    gap:10px;
+    width:100%;
+    max-width:360px;
   }
-  .font-size-row button{
-    width:36px;
-    height:36px;
-    border-radius:50%;
-    border:1px solid rgba(94,116,110,0.3);
-    background:rgba(255,255,255,0.5);
-    color:var(--eucalyptus);
-    font-size:14px;
+  .font-size-tag{
+    font-size:10px;
     font-weight:700;
-    cursor:pointer;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--eucalyptus-mid);
+    white-space:nowrap;
   }
-  .font-size-row button:disabled{
-    opacity:0.35;
-    cursor:default;
-  }
-  .font-size-row button:active:not(:disabled){
-    background:var(--vintage);
-    color:var(--warm-white);
-    border-color:var(--vintage);
+  #font-scale-slider{
+    flex:1;
+    accent-color:var(--vintage);
   }
   #font-scale-label{
     font-size:12px;
     color:var(--eucalyptus-mid);
     min-width:38px;
     text-align:center;
+    margin-top:-6px;
   }
   .buttons{
     display:flex;
@@ -463,13 +481,18 @@
     <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
-  <div class="filters" id="font-switch"></div>
+  <button class="section-toggle" id="font-toggle">FUCKIN FONT FACE <span class="chevron">▾</span></button>
+  <div class="filters" id="font-switch" style="display:none;"></div>
+
   <div class="font-size-row">
-    <button id="font-scale-down" title="Smaller text">A−</button>
-    <span id="font-scale-label">100%</span>
-    <button id="font-scale-up" title="Bigger text">A+</button>
+    <span class="font-size-tag">MICRO-DICK</span>
+    <input type="range" id="font-scale-slider" min="0.6" max="1.6" step="0.1" value="1" />
+    <span class="font-size-tag">BIG WOPPER</span>
   </div>
-  <div class="filters" id="filters"></div>
+  <div id="font-scale-label" style="text-align:center;font-size:12px;color:var(--eucalyptus-mid);">100%</div>
+
+  <button class="section-toggle" id="category-toggle">FUCK WE TALKIN' BOUT TODAY <span class="chevron">▾</span></button>
+  <div class="filters" id="filters" style="display:none;"></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
     <button class="action" id="refresh-btn">New Quote</button>
@@ -775,10 +798,8 @@
     }
   }
 
-  function applyFontScale(delta) {
-    let next = Math.round((fontScale + delta) * 10) / 10;
-    next = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, next));
-    fontScale = next;
+  function setFontScale(value) {
+    fontScale = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, value));
     localStorage.setItem('clarity-font-scale', String(fontScale));
     applyPunkFontSize();
     updateFontScaleLabel();
@@ -786,10 +807,8 @@
   function updateFontScaleLabel() {
     const label = document.getElementById('font-scale-label');
     if (label) label.textContent = Math.round(fontScale * 100) + '%';
-    const dec = document.getElementById('font-scale-down');
-    const inc = document.getElementById('font-scale-up');
-    if (dec) dec.disabled = fontScale <= FONT_SCALE_MIN;
-    if (inc) inc.disabled = fontScale >= FONT_SCALE_MAX;
+    const slider = document.getElementById('font-scale-slider');
+    if (slider && parseFloat(slider.value) !== fontScale) slider.value = fontScale;
   }
 
   const fontSwitch = document.getElementById('font-switch');
@@ -985,7 +1004,25 @@
   card.title = 'Tap to view full size and save';
   card.addEventListener('click', openCardOverlay);
 
-  shareBtn.onclick = openCardOverlay;
+  // Download button: render straight to a file and save it, no popup/overlay.
+  async function downloadQuoteImage() {
+    if (!current) return;
+    try {
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+      if (!blob) throw new Error('no blob');
+      const fileName = `clarity-quote-${Date.now()}.jpg`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (err) {
+      console.error('Image export failed:', err);
+    }
+  }
+  shareBtn.onclick = downloadQuoteImage;
 
   document.getElementById('refresh-btn').onclick = newQuote;
 
@@ -1096,8 +1133,20 @@
   fontScale = isNaN(savedScale) ? 1 : Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, savedScale));
   updateFontScaleLabel();
   applyPunkFontSize();
-  document.getElementById('font-scale-down').onclick = () => applyFontScale(-FONT_SCALE_STEP);
-  document.getElementById('font-scale-up').onclick = () => applyFontScale(FONT_SCALE_STEP);
+  document.getElementById('font-scale-slider').addEventListener('input', (e) => {
+    setFontScale(parseFloat(e.target.value));
+  });
+
+  function wireSectionToggle(toggleId, panelEl) {
+    const btn = document.getElementById(toggleId);
+    btn.addEventListener('click', () => {
+      const isOpen = panelEl.style.display !== 'none';
+      panelEl.style.display = isOpen ? 'none' : 'flex';
+      btn.classList.toggle('open', !isOpen);
+    });
+  }
+  wireSectionToggle('font-toggle', fontSwitch);
+  wireSectionToggle('category-toggle', filtersEl);
 
   buildFilters();
   newQuote();

@@ -213,7 +213,7 @@ QUOTES.push(
   { text: "Real love doesn't ask you to shrink so they can feel big.", category: "love", credit: "@drewxbrown" },
   { text: "The right person won't make you question if you're too much. They'll make space for all of you.", category: "love", credit: "@drewxbrown" },
   { text: "You're allowed to want a love that feels calm, consistent, and kind.", category: "love", credit: "@drewxbrown" },
-  { text: "Safe love often feels unfamiliar at first. That doesn't mean it's wrong — it means your nervous system is learning a new language.", category: "love", credit: "@drewxbrown" },
+  { text: "Safe love often feels unfamiliar at first. That doesn't mean it's wrong, it means your nervous system is learning a new language.", category: "love", credit: "@drewxbrown" },
   { text: "Stop chasing people who only show up when it's convenient. Choose the ones who stay when it's quiet.", category: "love", credit: "@drewxbrown" },
   { text: "Love shouldn't feel like a test you have to keep passing.", category: "love", credit: "@drewxbrown" },
   { text: "The healthiest relationships are built by two people who already feel enough on their own.", category: "love", credit: "@drewxbrown" },
@@ -257,7 +257,7 @@ QUOTES.push(
   { text: "Gentle doesn't mean weak. It means strong enough to stay soft.", category: "mindset", credit: "@drewxbrown" },
   { text: "The most beautiful thing you can become is someone who feels safe with themselves.", category: "selfworth", credit: "@drewxbrown" },
   { text: "You don't have to rush your healing to make other people comfortable.", category: "raw", credit: "@drewxbrown" },
-  { text: "It's okay to rest. You're not falling behind — you're integrating.", category: "motivation", credit: "@drewxbrown" },
+  { text: "It's okay to rest. You're not falling behind, you're integrating.", category: "motivation", credit: "@drewxbrown" },
   { text: "Speak to yourself the way you wish someone had spoken to the younger you.", category: "selfworth", credit: "@drewxbrown" },
   { text: "You are not behind. You're exactly where your healing needed you to be.", category: "motivation", credit: "@drewxbrown" },
   { text: "Some of the strongest people you'll ever meet are the ones who finally chose themselves.", category: "selfworth", credit: "@drewxbrown" },
@@ -276,7 +276,7 @@ QUOTES.push(
   { text: "Becoming secure is less about finding the right person and more about becoming the right person for yourself.", category: "selfworth", credit: "@drewxbrown" },
 
   { text: "Real intimacy is being able to say 'I'm scared' and still feel held.", category: "love", credit: "@drewxbrown" },
-  { text: "Love that requires you to abandon yourself isn't love — it's a performance.", category: "love", credit: "@drewxbrown" },
+  { text: "Love that requires you to abandon yourself isn't love, it's a performance.", category: "love", credit: "@drewxbrown" },
   { text: "The deepest connection happens when two people can be messy and still feel safe.", category: "love", credit: "@drewxbrown" },
   { text: "You don't need dramatic gestures. You need consistent presence.", category: "love", credit: "@drewxbrown" },
   { text: "Falling in love with someone who is patient while you unlearn survival mode is one of the most healing experiences available.", category: "love", credit: "@drewxbrown" },
@@ -352,7 +352,7 @@ QUOTES.push(
   { text: "They told her she was too sensitive. She kept her sensitivity and found people who protected it.", category: "selfworth", credit: "@drewxbrown" },
   { text: "He waited for the right time to start healing. The right time never came, so he started anyway.", category: "motivation", credit: "@drewxbrown" },
   { text: "She deleted the draft for the fifth time. Then she sent a different message to herself: 'You are already home.'", category: "raw", credit: "@drewxbrown" },
-  { text: "One ordinary afternoon she chose not to abandon herself, and nothing dramatic happened — except everything changed.", category: "raw", credit: "@drewxbrown" },
+  { text: "One ordinary afternoon she chose not to abandon herself, and nothing dramatic happened, except everything changed.", category: "raw", credit: "@drewxbrown" },
 
   { text: "Some days 'I am enough' feels true. Other days it feels like a practice. Both are valid.", category: "selfworth", credit: "@drewxbrown" },
   { text: "You don't have to feel worthy every second to still be worthy.", category: "selfworth", credit: "@drewxbrown" },
@@ -376,7 +376,7 @@ QUOTES.push(
   { text: "You don't have to feel ready to start treating yourself better. You just have to start.", category: "motivation", credit: "@drewxbrown" },
   { text: "Growth looked like making the bed, drinking water, and not texting them back.", category: "raw", credit: "@drewxbrown" },
 
-  { text: "She used to think choosing herself meant being alone. Then she discovered it meant finally being accompanied by someone who stays — herself.", category: "selfworth", credit: "@drewxbrown" },
+  { text: "She used to think choosing herself meant being alone. Then she discovered it meant finally being accompanied by someone who stays: herself.", category: "selfworth", credit: "@drewxbrown" },
   { text: "You are allowed to want soft love even if your past only taught you hard lessons.", category: "love", credit: "@drewxbrown" },
   { text: "The most radical thing some of us will ever do is believe we deserve consistency.", category: "selfworth", credit: "@drewxbrown" },
   { text: "He stopped chasing the high of almost-love and started valuing the steady of real love.", category: "love", credit: "@drewxbrown" },
@@ -429,7 +429,7 @@ QUOTES.push(
   { text: "The person you are becoming would never leave you the way you used to leave yourself.", category: "selfworth", credit: "@drewxbrown" },
   { text: "You are allowed to be both a work in progress and already worthy of soft, steady love.", category: "love", credit: "@drewxbrown" },
   { text: "Every time you choose yourself, you teach the universe what you are available for.", category: "abundance", credit: "@drewxbrown" },
-  { text: "One ordinary day you will realize you no longer feel the need to prove you are enough — because you finally believe it.", category: "motivation", credit: "@drewxbrown" }
+  { text: "One day you will realize you no longer feel the need to prove you are enough, because you finally believe it.", category: "motivation", credit: "@drewxbrown" }
 );
 
 // ---- Fresh originals (uncredited), added alongside the pasted-in batches ----
