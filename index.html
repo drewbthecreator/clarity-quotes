@@ -339,12 +339,15 @@
     color:var(--warm-white);
     border-color:var(--vintage);
   }
-  .toggle-row{
+  .toggle-stack{
     display:flex;
+    flex-direction:column;
     gap:10px;
+    width:100%;
+    max-width:300px;
   }
-  .toggle-row .section-toggle{
-    flex:1;
+  .toggle-stack .section-toggle{
+    width:100%;
   }
   .section-toggle{
     display:flex;
@@ -571,7 +574,7 @@
     cursor:pointer;
     padding:0;
   }
-  #edit-btn{ top:14px; right:14px; }
+  #edit-btn{ top:14px; right:14px; width:48px; height:48px; font-size:22px; }
   #save-btn{ bottom:14px; left:14px; font-size:18px; }
   #save-btn.saved{
     background:var(--vintage);
@@ -706,8 +709,6 @@
   <div class="theme-switch" id="theme-switch">
     <button class="theme-swatch" data-theme="mono" title="Black &amp; White"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="mono-inverse" title="Off-White &amp; Black"><span class="sw-a"></span><span class="sw-b"></span></button>
-    <button class="theme-swatch" data-theme="color" title="Blue &amp; Gold"><span class="sw-a"></span><span class="sw-b"></span></button>
-    <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
 </div>
@@ -719,9 +720,8 @@
 </button>
 
 <div class="controls">
-  <button class="section-toggle" id="blank-slide-btn"><span class="toggle-icon">✎</span> BLANK SLIDE</button>
-
-  <div class="toggle-row">
+  <div class="toggle-stack">
+    <button class="section-toggle" id="blank-slide-btn"><span class="toggle-icon">✎</span> BLANK SLIDE</button>
     <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONTS</button>
     <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN BOUT</button>
   </div>
