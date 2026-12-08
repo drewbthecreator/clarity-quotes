@@ -1297,7 +1297,7 @@ QUOTES.push(
 );
 
 QUOTES.push(
-  { text: "People don't abandon the people they love, they abandon the people they're using.", credit: "@goodbyejournals", category: "viral" },
+  { text: "My therapist once said \"People don't abandon the people they love, they abandon the people they're using\" and that was all the closure I needed.", credit: "@goodbyejournals", category: "viral" },
   { text: "They never wanna discuss what triggered you. Just how you reacted.", credit: "@thearisez", category: "viral" },
   { text: "We don't heal first and love later. We heal in love. Through love. Around love. In the presence of people who are safe enough, stable enough, willing enough to walk with us through the hard stuff.", credit: "@rooted.somatic", category: "viral" },
   { text: "Two people who genuinely want each other will eventually have to unlearn some things, like bad communication, pride, running away, shutting down, and assuming the worst. Real love isn't just finding your person; it's learning how to love them better.", credit: "@davepuhky", category: "viral" },
