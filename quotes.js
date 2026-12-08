@@ -682,7 +682,7 @@ QUOTES.push(
   { text: "Supportive, but not responsible for fixing you.", category: "butnot" },
   { text: "Committed, but not committed to being unhappy.", category: "butnot" },
   { text: "Warm, but not easy to manipulate.", category: "butnot" },
-  { text: "Honest, but not cruel.", category: "butnot" },
+  { text: "I like mine, honest, but not cruel.", category: "butnot" },
   { text: "Strong, but not here to carry us both.", category: "butnot" },
   { text: "Patient with growth, not with repeated excuses.", category: "butnot" },
   { text: "Romantic, but not confused by inconsistency.", category: "butnot" },
