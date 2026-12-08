@@ -14,6 +14,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
 <style>
+  @font-face{
+    font-family:'Retro Majestic';
+    src:url('assets/fonts/RetroMajestic-Regular.ttf') format('truetype');
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+  @font-face{
+    font-family:'Retro Majestic';
+    src:url('assets/fonts/RetroMajestic-Italic.ttf') format('truetype');
+    font-weight:400;
+    font-style:italic;
+    font-display:swap;
+  }
   :root{
     --sage:#C6C4AC;
     --serenity:#A4BAB7;
@@ -891,7 +905,8 @@
     { key: 'montserrat',   label: 'Montserrat',        css: `'Montserrat', Arial, sans-serif`,    weight: '700' },
     { key: 'poppins',      label: 'Poppins',           css: `'Poppins', Arial, sans-serif`,        weight: '700' },
     { key: 'dmsans',       label: 'DM Sans',           css: `'DM Sans', Arial, sans-serif`,        weight: '700' },
-    { key: 'dmmono',       label: 'DM Mono',           css: `'DM Mono', monospace`,                weight: '500' }
+    { key: 'dmmono',       label: 'DM Mono',           css: `'DM Mono', monospace`,                weight: '500' },
+    { key: 'retromajestic',label: 'Retro Majestic',    css: `'Retro Majestic', Georgia, serif`,    weight: '400' }
   ];
   const FONT_MAP = Object.fromEntries(FONT_OPTIONS.filter(f => f.key).map(f => [f.key, f]));
 
@@ -1348,33 +1363,38 @@
       img.style.cssText = 'width:100%;max-width:420px;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,0.5);display:block;';
       stage.replaceChild(img, card);
 
-      hint.textContent = 'Downloaded. Or press and hold the image and tap "Add to Photos".';
+      // iOS Safari mishandles <a download> for images — it opens a plain
+      // "JPG file" preview sheet instead of saving, so on mobile we hand
+      // the file to the native share sheet (one tap: "Save Image")
+      // instead of auto-triggering a download link.
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      const file = new File([blob], fileName, { type: 'image/jpeg' });
+      const canNativeShare = isMobile && navigator.canShare && navigator.canShare({ files: [file] });
 
-      const downloadAction = document.createElement('a');
-      downloadAction.textContent = '⬇ Download';
-      downloadAction.href = URL.createObjectURL(blob);
-      downloadAction.download = fileName;
-      downloadAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;text-decoration:none;display:inline-block;';
-      btnRow.insertBefore(downloadAction, btnRow.firstChild);
-
-      // Trigger the download immediately, no extra tap needed.
-      downloadAction.click();
-
-      if (navigator.share) {
+      if (canNativeShare) {
+        hint.textContent = 'Tap Share to save this image.';
         const shareAction = document.createElement('button');
-        shareAction.textContent = 'Share / Save';
-        shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#EDE7E0;font-size:14px;';
+        shareAction.textContent = '⬆ Share / Save';
+        shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;';
         shareAction.onclick = async () => {
           try {
-            const file = new File([blob], fileName, { type: 'image/jpeg' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              await navigator.share({ files: [file] });
-            }
+            await navigator.share({ files: [file] });
           } catch (e) {
+            if (e && e.name === 'AbortError') return;
             console.error('Share failed:', e);
           }
         };
         btnRow.insertBefore(shareAction, btnRow.firstChild);
+      } else {
+        hint.textContent = 'Downloaded. Or press and hold the image and tap "Add to Photos".';
+        const downloadAction = document.createElement('a');
+        downloadAction.textContent = '⬇ Download';
+        downloadAction.href = URL.createObjectURL(blob);
+        downloadAction.download = fileName;
+        downloadAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;text-decoration:none;display:inline-block;';
+        btnRow.insertBefore(downloadAction, btnRow.firstChild);
+        // Trigger the download immediately, no extra tap needed.
+        downloadAction.click();
       }
     } catch (err) {
       console.error('Image export failed, screenshot fallback remains available:', err);
