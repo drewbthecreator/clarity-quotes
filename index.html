@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&family=Bagel+Fat+One&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
@@ -52,6 +52,13 @@
     --theme-credit:#55588F;
     --theme-accent:#272A5F;
     --theme-font: 'Archivo Black', Georgia, serif;
+  }
+  #card[data-theme="punk"]{
+    --theme-bg:#D8432E;
+    --theme-text:#1C120B;
+    --theme-credit:#2A1A10;
+    --theme-accent:#1C120B;
+    --theme-font: 'Bagel Fat One', cursive;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;}
@@ -131,7 +138,7 @@
     pointer-events:none;
     z-index:1;
   }
-  #card > *:not(#grain):not(#specks):not(#card-wordmark):not(#card-handle){ position:relative; z-index:2; }
+  #card > *:not(#grain):not(#specks):not(#card-handle){ position:relative; z-index:2; }
   #quote-text{
     font-family: var(--theme-font);
     font-weight:400;
@@ -160,6 +167,19 @@
     text-decoration:underline;
     text-decoration-thickness:3px;
     text-underline-offset:4px;
+  }
+  #card[data-theme="punk"] #quote-text{
+    transform:scaleY(1);
+    letter-spacing:0;
+    text-transform:uppercase;
+    line-height:1.02;
+  }
+  #card[data-theme="punk"] #quote-text em{
+    font-style:normal;
+    color:inherit;
+    text-decoration:underline;
+    text-decoration-thickness:4px;
+    text-underline-offset:5px;
   }
   #quote-credit{
     font-family:'Reenie Beanie', cursive;
@@ -190,20 +210,6 @@
     letter-spacing:0.18em;
     color:#8C958F;
   }
-  #card-wordmark{
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:14px;
-    text-align:center;
-    font-family:'Reenie Beanie', cursive;
-    font-size:32px;
-    letter-spacing:0.02em;
-    color:var(--theme-accent);
-    opacity:1;
-    pointer-events:none;
-    z-index:3;
-  }
   .theme-switch{
     display:flex;
     gap:10px;
@@ -230,6 +236,8 @@
   .theme-swatch[data-theme="color"] .sw-b{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-a{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-b{ background:#272A5F; }
+  .theme-swatch[data-theme="punk"] .sw-a{ background:#D8432E; }
+  .theme-swatch[data-theme="punk"] .sw-b{ background:#1C120B; }
   .theme-swatch.active{ border-color:var(--vintage); }
   .controls{
     display:flex;
@@ -401,7 +409,6 @@
     <p id="quote-text">Loading…</p>
     <div id="quote-credit"></div>
     <div id="card-handle">@drewxbrown</div>
-    <div id="card-wordmark">x</div>
   </div>
 </main>
 
@@ -411,6 +418,7 @@
     <button class="theme-swatch" data-theme="mono-inverse" title="Off-White &amp; Black"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="color" title="Blue &amp; Gold"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
+    <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
   <div class="filters" id="filters"></div>
   <div class="buttons">
@@ -437,10 +445,6 @@
 </div>
 
 <script src="quotes.js"></script><script>
-  // Edit this to your real Instagram handle:
-  const cardWordmark = document.getElementById('card-wordmark');
-  cardWordmark.textContent = 'x';
-
   const quoteText = document.getElementById('quote-text');
   const quoteCredit = document.getElementById('quote-credit');
   const card = document.getElementById('card');
@@ -505,11 +509,16 @@
     return (s || '').replace(/[^A-Za-z']/g, '').toLowerCase();
   }
 
+  const FONT_SERIF = `'Instrument Serif', Georgia, serif`;
+  const FONT_SANS = `'Archivo Black', Arial, sans-serif`;
+  const FONT_PUNK = `'Bagel Fat One', cursive`;
+
   const THEME_PAINT = {
-    'mono':          { bg:'#0a0a0a', text:'#F3EFE8', credit:'#8A8378', accent:'#5A564E', serif:true,  emph:'italic' },
-    'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', serif:true,  emph:'italic' },
-    'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', serif:false, emph:'underline' },
-    'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', serif:false, emph:'underline' }
+    'mono':          { bg:'#0a0a0a', text:'#F3EFE8', credit:'#8A8378', accent:'#5A564E', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
+    'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
+    'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
+    'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
+    'punk':          { bg:'#D8432E', text:'#1C120B', credit:'#2A1A10', accent:'#1C120B', font:FONT_PUNK,  weight:'400', emph:'underline', upper:true }
   };
 
   function addGrain(ctx, w, h, amount) {
@@ -529,22 +538,18 @@
     const W = 1080, H = 1440;
     const scale = W / 420;
 
-    const serifFamily = `'Instrument Serif', Georgia, serif`;
-    const sansFamily = `'Archivo Black', Arial, sans-serif`;
     const scriptFamily = `'Reenie Beanie', cursive`;
-    const fontFamily = T.serif ? serifFamily : sansFamily;
-    const fontWeight = T.serif ? '400' : '900';
+    const fontFamily = T.font;
+    const fontWeight = T.weight;
     const baseFontSize = Math.round(32 * scale);
     const creditFontSize = Math.round(16 * scale);
     const handleFontSize = Math.round(21 * scale);
-    const wordmarkFontSize = Math.round(32 * scale);
 
     await Promise.all([
       document.fonts.load(`${fontWeight} ${baseFontSize}px ${fontFamily}`),
       document.fonts.load(`italic ${fontWeight} ${baseFontSize}px ${fontFamily}`),
       document.fonts.load(`400 ${creditFontSize}px ${scriptFamily}`),
-      document.fonts.load(`700 ${handleFontSize}px ${scriptFamily}`),
-      document.fonts.load(`700 ${wordmarkFontSize}px ${scriptFamily}`)
+      document.fonts.load(`700 ${handleFontSize}px ${scriptFamily}`)
     ]).catch(() => {});
     try { await document.fonts.ready; } catch (e) {}
 
@@ -565,7 +570,7 @@
     const spaceWidth = ctx.measureText(' ').width;
 
     const emphWord = stripPunct(findEmphasisWord(q.text));
-    const words = q.text.split(/\s+/).filter(Boolean);
+    const words = (T.upper ? q.text.toUpperCase() : q.text).split(/\s+/).filter(Boolean);
 
     const lines = [];
     let line = [];
@@ -619,11 +624,6 @@
       ctx.fillText('— ' + q.credit, padX, y - lineHeight + lineHeight * 0.4 + creditFontSize);
       ctx.globalAlpha = 1;
     }
-
-    ctx.font = `700 ${wordmarkFontSize}px ${scriptFamily}`;
-    ctx.fillStyle = T.accent;
-    ctx.textAlign = 'center';
-    ctx.fillText('x', W / 2, H - Math.round(14 * scale));
 
     ctx.font = `700 ${handleFontSize}px ${scriptFamily}`;
     ctx.textAlign = 'right';
