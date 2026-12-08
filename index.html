@@ -164,6 +164,7 @@
   #card[data-theme="mono"] #quote-text,
   #card[data-theme="mono-inverse"] #quote-text{
     font-size:38px;
+    line-height:0.96;
   }
   #card[data-theme="color"] #quote-text em,
   #card[data-theme="color-inverse"] #quote-text em{
@@ -570,7 +571,7 @@
 
     const padX = Math.round((isPunk ? 10 : 40) * scale);
     const maxWidth = W - 2 * padX;
-    const lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : 1.22));
+    const lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : (isMono ? 1.0 : 1.22)));
 
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
