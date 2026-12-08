@@ -1,4 +1,4 @@
-const CACHE = 'clarity-v22';
+const CACHE = 'clarity-v23';
 const ASSETS = ['./', 'index.html', 'quotes.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

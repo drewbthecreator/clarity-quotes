@@ -65,12 +65,31 @@
   html,body{margin:0;padding:0;height:100%;}
   body{
     font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    background: radial-gradient(circle at 30% 20%, var(--linen), var(--sand) 60%, var(--serenity) 130%);
+    background:var(--linen);
     color:var(--ink);
     min-height:100vh;
     display:flex;
     flex-direction:column;
     overscroll-behavior:none;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-60px;
+    background-image:url('assets/bg-pattern.jpg');
+    background-size:280px;
+    background-repeat:repeat;
+    filter:blur(7px) saturate(0.85);
+    opacity:0.5;
+    z-index:-2;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background: radial-gradient(circle at 30% 20%, rgba(222,217,213,0.6), rgba(227,217,202,0.68) 60%, rgba(164,186,183,0.6) 130%);
+    z-index:-1;
   }
   header{
     padding:env(safe-area-inset-top,20px) 20px 8px;
@@ -336,31 +355,126 @@
   .collapse-panel .font-size-wrap{
     padding-top:4px;
   }
-  .font-size-row{
+  /* ---- Retro deck panel (record player / tuner vibe) ---- */
+  .deck-panel{
+    background:linear-gradient(145deg, #3c2b1e, #241810);
+    border:1px solid #140d08;
+    border-radius:18px;
+    padding:16px 18px 14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -8px 20px rgba(0,0,0,0.35), 0 8px 18px -6px rgba(0,0,0,0.4);
+    width:100%;
+    max-width:360px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .deck-row{
     display:flex;
     align-items:center;
     gap:10px;
-    width:100%;
-    max-width:360px;
   }
-  .font-size-tag{
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:0.04em;
+  .deck-label{
+    font-family:'DM Mono', monospace;
+    font-size:9px;
+    letter-spacing:0.1em;
     text-transform:uppercase;
-    color:var(--eucalyptus-mid);
+    color:#D8AE4E;
+    opacity:0.9;
     white-space:nowrap;
+    width:48px;
+    flex:0 0 auto;
   }
-  #font-scale-slider{
-    flex:1;
-    accent-color:var(--vintage);
-  }
-  #font-scale-label{
+  .deck-readout{
+    font-family:'DM Mono', monospace;
     font-size:12px;
-    color:var(--eucalyptus-mid);
-    min-width:38px;
+    color:#F3CE70;
+    background:#140d08;
+    border-radius:6px;
+    padding:4px 8px;
+    min-width:46px;
     text-align:center;
-    margin-top:-6px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.7);
+    letter-spacing:0.03em;
+    flex:0 0 auto;
+  }
+  .deck-btn{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid #140d08;
+    background:radial-gradient(circle at 35% 30%, #e3cc96, #ad8440 60%, #5c4420);
+    color:#2a1d14;
+    font-weight:700;
+    font-size:13px;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 2px 3px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.45);
+    flex:0 0 auto;
+  }
+  .deck-btn:active{ transform:translateY(1px); box-shadow:inset 0 1px 2px rgba(0,0,0,0.5); }
+  .tuner-track{
+    flex:1;
+    display:flex;
+    align-items:center;
+  }
+  .tuner-track input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:100%;
+    height:6px;
+    border-radius:3px;
+    background:
+      repeating-linear-gradient(90deg, #D8AE4E 0 2px, transparent 2px 10px) center / 100% 2px no-repeat,
+      #140d08;
+    outline:none;
+    cursor:pointer;
+  }
+  .tuner-track input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f3d98a, #b9842f 60%, #5a4420);
+    border:1px solid #2a1d14;
+    box-shadow:0 2px 4px rgba(0,0,0,0.6);
+    cursor:pointer;
+  }
+  .tuner-track input[type="range"]::-moz-range-thumb{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f3d98a, #b9842f 60%, #5a4420);
+    border:1px solid #2a1d14;
+    cursor:pointer;
+  }
+  .deck-caption{
+    font-family:'DM Mono', monospace;
+    font-size:8px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#8a6a34;
+    text-align:center;
+  }
+  /* ---- Custom text panel ---- */
+  .custom-text-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    width:100%;
+  }
+  .custom-text-wrap textarea,
+  .custom-text-wrap input{
+    font-family:inherit;
+    font-size:14px;
+    padding:10px 12px;
+    border-radius:12px;
+    border:1px solid rgba(94,116,110,0.3);
+    background:rgba(255,255,255,0.6);
+    color:var(--ink);
+    resize:vertical;
+  }
+  .custom-text-wrap button{
+    align-self:flex-start;
   }
   .buttons{
     display:flex;
@@ -519,16 +633,35 @@
     <div class="filters" id="font-switch"></div>
   </div></div>
 
-  <div class="font-size-row">
-    <span class="font-size-tag">MICRO-DICK</span>
-    <input type="range" id="font-scale-slider" min="0.05" max="2" step="0.05" value="1" />
-    <span class="font-size-tag">BIG WOPPER</span>
+  <div class="deck-panel">
+    <div class="deck-row">
+      <span class="deck-label">SIZE</span>
+      <button class="deck-btn" id="font-scale-down" title="Smaller text">▼</button>
+      <span class="deck-readout" id="font-scale-label">100%</span>
+      <button class="deck-btn" id="font-scale-up" title="Bigger text">▲</button>
+    </div>
+    <div class="deck-row">
+      <span class="deck-label">LINE HT</span>
+      <div class="tuner-track">
+        <input type="range" id="line-height-slider" min="0.6" max="1.6" step="0.02" value="1" />
+      </div>
+      <span class="deck-readout" id="line-height-label">100%</span>
+    </div>
+    <div class="deck-caption">TUNED FOR THE SHAPE OF YOUR WORDS</div>
   </div>
-  <div id="font-scale-label" style="text-align:center;font-size:12px;color:var(--eucalyptus-mid);">100%</div>
 
   <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN' BOUT TODAY</button>
   <div class="collapse-panel" id="category-panel"><div>
     <div class="filters" id="filters"></div>
+  </div></div>
+
+  <button class="section-toggle" id="custom-toggle"><span class="toggle-icon">+</span> YOUR OWN TEXT</button>
+  <div class="collapse-panel" id="custom-panel"><div>
+    <div class="custom-text-wrap">
+      <textarea id="custom-text-input" placeholder="Type your own line (great for a closing CTA slide)..." rows="3"></textarea>
+      <input type="text" id="custom-credit-input" placeholder="Credit line (optional)" />
+      <button class="action" id="custom-preview-btn" style="background:var(--vintage); color:#fff; padding:10px 20px; border-radius:14px; border:none; font-size:14px; cursor:pointer;">Preview This</button>
+    </div>
   </div></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
@@ -566,6 +699,7 @@
   let recentIdx = [];
   let activeFontOverride = '';
   let fontScale = 1;
+  let lineHeightScale = 1;
 
   function pool() {
     return activeFilters.size === 0 ? QUOTES : QUOTES.filter(q => activeFilters.has(q.category));
@@ -672,8 +806,9 @@
 
   // Draws the quote entirely with Canvas 2D (no DOM screenshot library),
   // so it works reliably on iOS Safari where html2canvas was failing silently.
-  async function renderQuoteToCanvas(q, themeName, fontOverrideKey, userFontScale) {
+  async function renderQuoteToCanvas(q, themeName, fontOverrideKey, userFontScale, userLineHeightScale) {
     const scaleMul = userFontScale || 1;
+    const lineHeightMul = userLineHeightScale || 1;
     const T = THEME_PAINT[themeName] || THEME_PAINT.mono;
     const W = 1080, H = 1440;
     const scale = W / 420;
@@ -739,7 +874,7 @@
       return lns;
     }
 
-    const lineHeightRatio = isPunk ? 0.84 : (isMono ? 1.0 : 1.22);
+    const lineHeightRatio = (isPunk ? 0.84 : (isMono ? 1.0 : 1.22)) * lineHeightMul;
     let lineHeight = Math.round(baseFontSize * lineHeightRatio);
     let lines = layoutLines(baseFontSize);
 
@@ -808,6 +943,9 @@
   const FONT_SCALE_MAX = 2.0;
   const FONT_SCALE_STEP = 0.05;
 
+  const LINE_HEIGHT_MIN = 0.6;
+  const LINE_HEIGHT_MAX = 1.6;
+
   // Rough starting estimate from length (fast first guess), refined below by
   // actually measuring the rendered block against the card so it never clips.
   function punkFontSizeFor(text) {
@@ -822,8 +960,11 @@
   function applyPunkFontSize() {
     if (!current) return;
     const isPunkTheme = card.dataset.theme === 'punk';
+    const isMonoTheme = card.dataset.theme === 'mono' || card.dataset.theme === 'mono-inverse' || card.dataset.theme === 'color' || card.dataset.theme === 'color-inverse';
     let size = Math.round((isPunkTheme ? punkFontSizeFor(current.text) : BASE_SIZE) * fontScale);
+    const baseLineRatio = isPunkTheme ? 0.84 : (isMonoTheme ? 1.0 : 1.22);
     quoteText.style.fontSize = size + 'px';
+    quoteText.style.lineHeight = (baseLineRatio * lineHeightScale).toFixed(3);
     const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
     let guard = 0;
     while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 60) {
@@ -842,8 +983,19 @@
   function updateFontScaleLabel() {
     const label = document.getElementById('font-scale-label');
     if (label) label.textContent = Math.round(fontScale * 100) + '%';
-    const slider = document.getElementById('font-scale-slider');
-    if (slider && parseFloat(slider.value) !== fontScale) slider.value = fontScale;
+  }
+
+  function setLineHeightScale(value) {
+    lineHeightScale = Math.min(LINE_HEIGHT_MAX, Math.max(LINE_HEIGHT_MIN, value));
+    localStorage.setItem('clarity-line-height', String(lineHeightScale));
+    applyPunkFontSize();
+    updateLineHeightLabel();
+  }
+  function updateLineHeightLabel() {
+    const label = document.getElementById('line-height-label');
+    if (label) label.textContent = lineHeightScale.toFixed(2) + 'x';
+    const slider = document.getElementById('line-height-slider');
+    if (slider && parseFloat(slider.value) !== lineHeightScale) slider.value = lineHeightScale;
   }
 
   const fontSwitch = document.getElementById('font-switch');
@@ -989,7 +1141,7 @@
     // Draw the shareable image ourselves (no DOM-screenshot library), so it
     // works reliably on iOS Safari instead of failing/timing out silently.
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -1043,10 +1195,28 @@
   async function downloadQuoteImage() {
     if (!current) return;
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const fileName = `clarity-quote-${Date.now()}.jpg`;
+
+      // iOS Safari ignores the <a download> attribute and just opens the
+      // image in a new tab instead of saving it, so on mobile we hand the
+      // file to the native share sheet (one tap: "Save Image") instead.
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile && navigator.canShare) {
+        try {
+          const file = new File([blob], fileName, { type: 'image/jpeg' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+            return;
+          }
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === 'AbortError') return; // user cancelled the sheet
+          console.error('Share failed, falling back to download link:', shareErr);
+        }
+      }
+
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = fileName;
@@ -1166,10 +1336,30 @@
 
   const savedScale = parseFloat(localStorage.getItem('clarity-font-scale'));
   fontScale = isNaN(savedScale) ? 1 : Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, savedScale));
+  const savedLineHeight = parseFloat(localStorage.getItem('clarity-line-height'));
+  lineHeightScale = isNaN(savedLineHeight) ? 1 : Math.min(LINE_HEIGHT_MAX, Math.max(LINE_HEIGHT_MIN, savedLineHeight));
   updateFontScaleLabel();
+  updateLineHeightLabel();
   applyPunkFontSize();
-  document.getElementById('font-scale-slider').addEventListener('input', (e) => {
-    setFontScale(parseFloat(e.target.value));
+
+  document.getElementById('font-scale-down').addEventListener('click', () => {
+    setFontScale(fontScale - FONT_SCALE_STEP);
+  });
+  document.getElementById('font-scale-up').addEventListener('click', () => {
+    setFontScale(fontScale + FONT_SCALE_STEP);
+  });
+  document.getElementById('line-height-slider').addEventListener('input', (e) => {
+    setLineHeightScale(parseFloat(e.target.value));
+  });
+
+  const customTextInput = document.getElementById('custom-text-input');
+  const customCreditInput = document.getElementById('custom-credit-input');
+  document.getElementById('custom-preview-btn').addEventListener('click', () => {
+    const text = customTextInput.value.trim();
+    if (!text) return;
+    const credit = customCreditInput.value.trim();
+    current = { text, credit: credit || '', category: 'custom' };
+    render(current);
   });
 
   function wireSectionToggle(toggleId, panelId) {
@@ -1185,6 +1375,7 @@
   }
   wireSectionToggle('font-toggle', 'font-panel');
   wireSectionToggle('category-toggle', 'category-panel');
+  wireSectionToggle('custom-toggle', 'custom-panel');
 
   buildFilters();
   newQuote();
