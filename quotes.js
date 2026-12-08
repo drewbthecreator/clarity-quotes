@@ -94,6 +94,7 @@ const CATEGORY_LABELS = {
   lovenotes: "Tender, Love-Note",
   selfreflective: "Self-Reflective",
   selfhelp: "Self-Help",
+  viral: "Viral Finds",
 };
 
 // ---- Well-known quotes (public figures / widely-attributed sayings) ----
@@ -1293,4 +1294,16 @@ QUOTES.push(
   { text: "Maybe being content is not giving up. Maybe it's noticing that this moment already has something good in it.", category: "selfhelp" },
   { text: "Honestly, you're doing better than you think if you're still trying to make your life a little kinder.", category: "selfhelp" },
   { text: "The cheat code might be building a life you actually want to wake up in, one ordinary choice at a time.", category: "selfhelp" }
+);
+
+QUOTES.push(
+  { text: "People don't abandon the people they love, they abandon the people they're using.", credit: "@goodbyejournals", category: "viral" },
+  { text: "They never wanna discuss what triggered you. Just how you reacted.", credit: "@thearisez", category: "viral" },
+  { text: "We don't heal first and love later. We heal in love. Through love. Around love. In the presence of people who are safe enough, stable enough, willing enough to walk with us through the hard stuff.", credit: "@rooted.somatic", category: "viral" },
+  { text: "Two people who genuinely want each other will eventually have to unlearn some things, like bad communication, pride, running away, shutting down, and assuming the worst. Real love isn't just finding your person; it's learning how to love them better.", credit: "@davepuhky", category: "viral" },
+  { text: "Loyal, but not stupid.", credit: "@thearisez", category: "butnot" },
+  { text: "Just do right by people. Don't worry about if that energy is returned. That's not on you.", credit: "@jxmmi", category: "viral" },
+  { text: "If you don't let people experience the consequences of their actions toward you, you'll remain a safe place for their worst behavior.", credit: "@stonebaynyc", category: "directrelationship" },
+  { text: "Having a connection from day one, treating each other like more than just something casual before even having a title, that's how great love stories begin.", credit: "@davepuhky", category: "viral" },
+  { text: "We don't heal alone and then enter a relationship fully ready. We heal inside relationships that give our nervous system something new to work with: stability, honesty, and emotional presence.", credit: "@jillianturecki", category: "viral" }
 );

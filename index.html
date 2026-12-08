@@ -188,7 +188,8 @@
     text-decoration:none;
   }
   #quote-credit{
-    font-family:'Reenie Beanie', cursive;
+    font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-weight:700;
     font-size:18px;
     color:var(--theme-credit);
     text-align:left;
@@ -206,9 +207,13 @@
     font-size:13px;
     font-weight:700;
     letter-spacing:0.02em;
-    color:var(--theme-accent);
+    color:#ffffff;
     opacity:1;
     text-align:right;
+  }
+  #card[data-theme="mono-inverse"] #card-handle,
+  #card[data-theme="color-inverse"] #card-handle{
+    color:#000000;
   }
   #quote-category{
     font-size:11px;
@@ -414,7 +419,7 @@
     <div id="specks"></div>
     <p id="quote-text">Loading…</p>
     <div id="quote-credit"></div>
-    <div id="card-handle">@drewxbrown</div>
+    <div id="card-handle">DREW BROWN</div>
   </div>
 </main>
 
@@ -546,8 +551,8 @@
 
     const isPunk = themeName === 'punk';
     const isMono = themeName === 'mono' || themeName === 'mono-inverse';
-    const scriptFamily = `'Reenie Beanie', cursive`;
     const handleFamily = `'DM Sans', Arial, sans-serif`;
+    const scriptFamily = handleFamily;
     const fontFamily = T.font;
     const fontWeight = T.weight;
     const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scale);
@@ -557,7 +562,7 @@
     await Promise.all([
       document.fonts.load(`${fontWeight} ${baseFontSize}px ${fontFamily}`),
       document.fonts.load(`italic ${fontWeight} ${baseFontSize}px ${fontFamily}`),
-      document.fonts.load(`400 ${creditFontSize}px ${scriptFamily}`),
+      document.fonts.load(`700 ${creditFontSize}px ${scriptFamily}`),
       document.fonts.load(`700 ${handleFontSize}px ${handleFamily}`)
     ]).catch(() => {});
     try { await document.fonts.ready; } catch (e) {}
@@ -627,7 +632,7 @@
     });
 
     if (hasCredit) {
-      ctx.font = `400 ${creditFontSize}px ${scriptFamily}`;
+      ctx.font = `700 ${creditFontSize}px ${scriptFamily}`;
       ctx.fillStyle = T.credit;
       ctx.globalAlpha = 0.6;
       const creditText = '— ' + q.credit;
@@ -638,7 +643,8 @@
 
     ctx.font = `700 ${handleFontSize}px ${handleFamily}`;
     ctx.textAlign = 'right';
-    ctx.fillText('@drewxbrown', W - Math.round(14 * scale), H - Math.round(18 * scale));
+    ctx.fillStyle = (themeName === 'mono-inverse' || themeName === 'color-inverse') ? '#000000' : '#ffffff';
+    ctx.fillText('DREW BROWN', W - Math.round(14 * scale), H - Math.round(18 * scale));
     ctx.textAlign = 'left';
 
     return canvas;
