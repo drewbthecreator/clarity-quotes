@@ -299,6 +299,13 @@
     color:var(--warm-white);
     border-color:var(--vintage);
   }
+  .toggle-row{
+    display:flex;
+    gap:10px;
+  }
+  .toggle-row .section-toggle{
+    flex:1;
+  }
   .section-toggle{
     display:flex;
     align-items:center;
@@ -309,12 +316,12 @@
     border-radius:999px;
     font-family:inherit;
     font-size:11px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:0.08em;
     text-transform:uppercase;
     color:var(--eucalyptus-mid);
     cursor:pointer;
-    padding:9px 18px;
+    padding:9px 14px;
     transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .section-toggle.open{
@@ -628,9 +635,15 @@
     <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
-  <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONT FACE</button>
+  <div class="toggle-row">
+    <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONTS</button>
+    <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCKIN TALKIN BOUT</button>
+  </div>
   <div class="collapse-panel" id="font-panel"><div>
     <div class="filters" id="font-switch"></div>
+  </div></div>
+  <div class="collapse-panel" id="category-panel"><div>
+    <div class="filters" id="filters"></div>
   </div></div>
 
   <div class="deck-panel">
@@ -649,11 +662,6 @@
     </div>
     <div class="deck-caption">TUNED FOR THE SHAPE OF YOUR WORDS</div>
   </div>
-
-  <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN' BOUT TODAY</button>
-  <div class="collapse-panel" id="category-panel"><div>
-    <div class="filters" id="filters"></div>
-  </div></div>
 
   <button class="section-toggle" id="custom-toggle"><span class="toggle-icon">+</span> YOUR OWN TEXT</button>
   <div class="collapse-panel" id="custom-panel"><div>
