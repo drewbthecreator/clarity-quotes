@@ -280,6 +280,37 @@
     color:var(--warm-white);
     border-color:var(--vintage);
   }
+  .font-size-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .font-size-row button{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:1px solid rgba(94,116,110,0.3);
+    background:rgba(255,255,255,0.5);
+    color:var(--eucalyptus);
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .font-size-row button:disabled{
+    opacity:0.35;
+    cursor:default;
+  }
+  .font-size-row button:active:not(:disabled){
+    background:var(--vintage);
+    color:var(--warm-white);
+    border-color:var(--vintage);
+  }
+  #font-scale-label{
+    font-size:12px;
+    color:var(--eucalyptus-mid);
+    min-width:38px;
+    text-align:center;
+  }
   .buttons{
     display:flex;
     gap:12px;
@@ -433,6 +464,11 @@
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
   <div class="filters" id="font-switch"></div>
+  <div class="font-size-row">
+    <button id="font-scale-down" title="Smaller text">A−</button>
+    <span id="font-scale-label">100%</span>
+    <button id="font-scale-up" title="Bigger text">A+</button>
+  </div>
   <div class="filters" id="filters"></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
@@ -469,6 +505,7 @@
   let current = null;
   let recentIdx = [];
   let activeFontOverride = '';
+  let fontScale = 1;
 
   function pool() {
     return activeFilters.size === 0 ? QUOTES : QUOTES.filter(q => activeFilters.has(q.category));
@@ -575,7 +612,8 @@
 
   // Draws the quote entirely with Canvas 2D (no DOM screenshot library),
   // so it works reliably on iOS Safari where html2canvas was failing silently.
-  async function renderQuoteToCanvas(q, themeName, fontOverrideKey) {
+  async function renderQuoteToCanvas(q, themeName, fontOverrideKey, userFontScale) {
+    const scaleMul = userFontScale || 1;
     const T = THEME_PAINT[themeName] || THEME_PAINT.mono;
     const W = 1080, H = 1440;
     const scale = W / 420;
@@ -587,7 +625,7 @@
     const override = fontOverrideKey ? FONT_MAP[fontOverrideKey] : null;
     const fontFamily = override ? override.css : T.font;
     const fontWeight = override ? override.weight : T.weight;
-    let baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scale);
+    let baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scaleMul * scale);
     const creditFontSize = Math.round(18 * scale);
     const handleFontSize = Math.round(13 * scale);
 
@@ -703,6 +741,11 @@
 
   const PUNK_MAX_SIZE = 84;
   const PUNK_MIN_SIZE = 22;
+  const BASE_SIZE = 44; // Black & White / Blue & Gold themes
+
+  const FONT_SCALE_MIN = 0.6;
+  const FONT_SCALE_MAX = 1.6;
+  const FONT_SCALE_STEP = 0.1;
 
   // Rough starting estimate from length (fast first guess), refined below by
   // actually measuring the rendered block against the card so it never clips.
@@ -718,10 +761,10 @@
   function applyPunkFontSize() {
     if (!current) return;
     if (card.dataset.theme !== 'punk') {
-      quoteText.style.fontSize = '';
+      quoteText.style.fontSize = Math.round(BASE_SIZE * fontScale) + 'px';
       return;
     }
-    let size = punkFontSizeFor(current.text);
+    let size = Math.round(punkFontSizeFor(current.text) * fontScale);
     quoteText.style.fontSize = size + 'px';
     const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
     let guard = 0;
@@ -730,6 +773,23 @@
       quoteText.style.fontSize = size + 'px';
       guard++;
     }
+  }
+
+  function applyFontScale(delta) {
+    let next = Math.round((fontScale + delta) * 10) / 10;
+    next = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, next));
+    fontScale = next;
+    localStorage.setItem('clarity-font-scale', String(fontScale));
+    applyPunkFontSize();
+    updateFontScaleLabel();
+  }
+  function updateFontScaleLabel() {
+    const label = document.getElementById('font-scale-label');
+    if (label) label.textContent = Math.round(fontScale * 100) + '%';
+    const dec = document.getElementById('font-scale-down');
+    const inc = document.getElementById('font-scale-up');
+    if (dec) dec.disabled = fontScale <= FONT_SCALE_MIN;
+    if (inc) inc.disabled = fontScale >= FONT_SCALE_MAX;
   }
 
   const fontSwitch = document.getElementById('font-switch');
@@ -875,7 +935,7 @@
     // Draw the shareable image ourselves (no DOM-screenshot library), so it
     // works reliably on iOS Safari instead of failing/timing out silently.
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -1031,6 +1091,13 @@
   });
   applyTheme(localStorage.getItem('clarity-theme') || 'mono');
   applyFontOverride(localStorage.getItem('clarity-font') || '');
+
+  const savedScale = parseFloat(localStorage.getItem('clarity-font-scale'));
+  fontScale = isNaN(savedScale) ? 1 : Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, savedScale));
+  updateFontScaleLabel();
+  applyPunkFontSize();
+  document.getElementById('font-scale-down').onclick = () => applyFontScale(-FONT_SCALE_STEP);
+  document.getElementById('font-scale-up').onclick = () => applyFontScale(FONT_SCALE_STEP);
 
   buildFilters();
   newQuote();
