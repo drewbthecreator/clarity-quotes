@@ -99,7 +99,21 @@
     content:"";
     position:fixed;
     inset:0;
-    background:#0a0906;
+    background-color:#9c3c29;
+    background-image:
+      radial-gradient(ellipse 140% 90% at 50% 8%, rgba(255,235,200,0.28), transparent 55%),
+      radial-gradient(circle at 12% 90%, rgba(0,0,0,0.4), transparent 55%),
+      radial-gradient(circle at 90% 95%, rgba(0,0,0,0.35), transparent 50%),
+      radial-gradient(circle at 95% 5%, rgba(0,0,0,0.25), transparent 45%),
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.08) 0 1px, transparent 2px),
+      radial-gradient(circle at 62% 42%, rgba(0,0,0,0.14) 0 1px, transparent 2px),
+      radial-gradient(circle at 32% 68%, rgba(255,255,255,0.06) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 78% 20%, rgba(0,0,0,0.12) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 48% 55%, rgba(255,255,255,0.05) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 88% 62%, rgba(0,0,0,0.12) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 20% 45%, rgba(0,0,0,0.1) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 82%, rgba(255,255,255,0.05) 0 1px, transparent 1.5px);
+    background-size:100% 100%, 100% 100%, 100% 100%, 100% 100%, 170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px;
     z-index:-1;
   }
   .app-shell{
@@ -114,13 +128,22 @@
     text-align:center;
   }
   .wordmark{
-    font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    font-weight:800;
-    font-size:15px;
-    letter-spacing:0.12em;
+    font-family:'Retro Majestic', Georgia, serif;
+    font-weight:400;
+    font-size:56px;
+    line-height:1;
+    letter-spacing:0.01em;
+    color:var(--warm-white);
+    opacity:0.97;
+  }
+  .wordmark-sub{
+    font-family:'DM Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
     text-transform:uppercase;
     color:var(--warm-white);
-    opacity:0.95;
+    opacity:0.7;
+    margin-top:2px;
   }
   main{
     flex:1;
@@ -555,17 +578,17 @@
     margin:14px auto 44px;
     border-radius:50%;
     border:2px solid #000000;
-    background-color:#9c3c29;
+    background-color:#b7af9d;
     background-image:
-      radial-gradient(circle at 22% 28%, rgba(255,255,255,0.10) 0 1.5px, transparent 2px),
-      radial-gradient(circle at 70% 18%, rgba(255,255,255,0.08) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 42% 62%, rgba(0,0,0,0.18) 0 1.5px, transparent 2px),
-      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.07) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 15% 80%, rgba(0,0,0,0.15) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 60% 40%, rgba(0,0,0,0.12) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 30% 10%, rgba(0,0,0,0.1) 0 1px, transparent 1.5px);
+      radial-gradient(circle at 22% 28%, rgba(255,255,255,0.14) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 70% 18%, rgba(255,255,255,0.1) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 42% 62%, rgba(0,0,0,0.16) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 15% 80%, rgba(0,0,0,0.14) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 40%, rgba(0,0,0,0.1) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 30% 10%, rgba(0,0,0,0.08) 0 1px, transparent 1.5px);
     background-size:140px 140px;
-    box-shadow:0 6px 16px -4px rgba(0,0,0,0.5);
+    box-shadow:0 10px 24px -6px rgba(0,0,0,0.65);
     color:#1A1A1A;
     cursor:pointer;
     transition:transform 0.15s ease, background 0.08s ease;
@@ -704,7 +727,8 @@
 <div class="app-shell">
 
 <header>
-  <div class="wordmark">Drew Brown</div>
+  <div class="wordmark">Quotes</div>
+  <div class="wordmark-sub">BY: DREW BROWN</div>
 </header>
 
 <main>
