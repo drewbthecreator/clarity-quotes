@@ -54,7 +54,7 @@
     --theme-font: 'Archivo Black', Georgia, serif;
   }
   #card[data-theme="punk"]{
-    --theme-bg:#F43F46;
+    --theme-bg:#B6392D;
     --theme-text:#241D1A;
     --theme-credit:#241D1A;
     --theme-accent:#241D1A;
@@ -242,7 +242,7 @@
   .theme-swatch[data-theme="color"] .sw-b{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-a{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-b{ background:#272A5F; }
-  .theme-swatch[data-theme="punk"] .sw-a{ background:#F43F46; }
+  .theme-swatch[data-theme="punk"] .sw-a{ background:#B6392D; }
   .theme-swatch[data-theme="punk"] .sw-b{ background:#241D1A; }
   .theme-swatch.active{ border-color:var(--vintage); }
   .controls{
@@ -458,12 +458,12 @@
   const saveBtn = document.getElementById('save-btn');
   const shareBtn = document.getElementById('share-btn');
 
-  let activeFilter = 'all';
+  let activeFilters = new Set(); // empty set = "All"
   let current = null;
   let recentIdx = [];
 
   function pool() {
-    return activeFilter === 'all' ? QUOTES : QUOTES.filter(q => q.category === activeFilter);
+    return activeFilters.size === 0 ? QUOTES : QUOTES.filter(q => activeFilters.has(q.category));
   }
 
   function pickQuote() {
@@ -524,7 +524,7 @@
     'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
     'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
     'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
-    'punk':          { bg:'#F43F46', text:'#241D1A', credit:'#241D1A', accent:'#241D1A', font:FONT_PUNK,  weight:'400', emph:'none', upper:true }
+    'punk':          { bg:'#B6392D', text:'#241D1A', credit:'#241D1A', accent:'#241D1A', font:FONT_PUNK,  weight:'400', emph:'none', upper:true }
   };
 
   function addGrain(ctx, w, h, amount) {
@@ -686,10 +686,17 @@
     filtersEl.innerHTML = '';
     cats.forEach(c => {
       const chip = document.createElement('div');
-      chip.className = 'chip' + (c === activeFilter ? ' active' : '');
+      const isActive = c === 'all' ? activeFilters.size === 0 : activeFilters.has(c);
+      chip.className = 'chip' + (isActive ? ' active' : '');
       chip.textContent = c === 'all' ? 'All' : CATEGORY_LABELS[c];
       chip.onclick = () => {
-        activeFilter = c;
+        if (c === 'all') {
+          activeFilters.clear();
+        } else if (activeFilters.has(c)) {
+          activeFilters.delete(c);
+        } else {
+          activeFilters.add(c);
+        }
         recentIdx = [];
         buildFilters();
         newQuote();
