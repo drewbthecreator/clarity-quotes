@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&family=Bagel+Fat+One&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo+Black&family=Bagel+Fat+One&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
@@ -44,14 +44,14 @@
     --theme-text:#E8CE94;
     --theme-credit:#C7A94F;
     --theme-accent:#C7A94F;
-    --theme-font: 'Archivo Black', Georgia, serif;
+    --theme-font: 'Instrument Serif', Georgia, serif;
   }
   #card[data-theme="color-inverse"]{
     --theme-bg:#E8CE94;
     --theme-text:#272A5F;
     --theme-credit:#55588F;
     --theme-accent:#272A5F;
-    --theme-font: 'Archivo Black', Georgia, serif;
+    --theme-font: 'Instrument Serif', Georgia, serif;
   }
   #card[data-theme="punk"]{
     --theme-bg:#B6392D;
@@ -116,10 +116,16 @@
     width:200%;
     height:200%;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity:0.65;
+    opacity:0.5;
     mix-blend-mode:overlay;
     pointer-events:none;
     z-index:1;
+  }
+  #card[data-theme="mono-inverse"] #grain,
+  #card[data-theme="color-inverse"] #grain{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity:0.5;
+    mix-blend-mode:multiply;
   }
   @keyframes grain-shift{
     0%{transform:translate(0,0);}
@@ -134,10 +140,16 @@
     width:140%;
     height:140%;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  22 0 0 0 -20'/></filter><rect width='100%25' height='100%25' filter='url(%23s)'/></svg>");
-    opacity:0.55;
+    opacity:0.5;
     mix-blend-mode:screen;
     pointer-events:none;
     z-index:1;
+  }
+  #card[data-theme="mono-inverse"] #specks,
+  #card[data-theme="color-inverse"] #specks{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -20'/></filter><rect width='100%25' height='100%25' filter='url(%23s)'/></svg>");
+    opacity:0.5;
+    mix-blend-mode:multiply;
   }
   #card > *:not(#grain):not(#specks):not(#card-handle){ position:relative; z-index:2; }
   #quote-text{
@@ -156,30 +168,19 @@
   #quote-text em{
     font-style:italic;
   }
+  #card[data-theme="mono"] #quote-text,
+  #card[data-theme="mono-inverse"] #quote-text,
   #card[data-theme="color"] #quote-text,
   #card[data-theme="color-inverse"] #quote-text{
-    transform:scaleY(1);
-    letter-spacing:-0.01em;
-  }
-  #card[data-theme="mono"] #quote-text,
-  #card[data-theme="mono-inverse"] #quote-text{
     font-size:44px;
     line-height:0.96;
-  }
-  #card[data-theme="color"] #quote-text em,
-  #card[data-theme="color-inverse"] #quote-text em{
-    font-style:normal;
-    color:inherit;
-    text-decoration:underline;
-    text-decoration-thickness:3px;
-    text-underline-offset:4px;
   }
   #card[data-theme="punk"] #quote-text{
     transform:scaleY(1);
     letter-spacing:0;
     text-transform:uppercase;
     line-height:0.84;
-    font-size:46px;
+    font-size:64px;
     text-align:center;
   }
   #card[data-theme="punk"] #quote-text em{
@@ -431,11 +432,12 @@
     <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
+  <div class="filters" id="font-switch"></div>
   <div class="filters" id="filters"></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
     <button class="action" id="refresh-btn">New Quote</button>
-    <button class="action" id="share-btn" style="flex:0 0 56px; background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Save image">⇪</button>
+    <button class="action" id="share-btn" style="flex:0 0 56px; background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Download image">⬇</button>
   </div>
 </div>
 
@@ -466,6 +468,7 @@
   let activeFilters = new Set(); // empty set = "All"
   let current = null;
   let recentIdx = [];
+  let activeFontOverride = '';
 
   function pool() {
     return activeFilters.size === 0 ? QUOTES : QUOTES.filter(q => activeFilters.has(q.category));
@@ -521,16 +524,27 @@
   }
 
   const FONT_SERIF = `'Instrument Serif', Georgia, serif`;
-  const FONT_SANS = `'Archivo Black', Arial, sans-serif`;
   const FONT_PUNK = `'Bagel Fat One', cursive`;
 
   const THEME_PAINT = {
-    'mono':          { bg:'#0a0a0a', text:'#F3EFE8', credit:'#8A8378', accent:'#5A564E', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
-    'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
-    'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
-    'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
+    'mono':          { bg:'#0a0a0a', text:'#F3EFE8', credit:'#8A8378', accent:'#5A564E', font:FONT_SERIF, weight:'400', emph:'italic', upper:false },
+    'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', font:FONT_SERIF, weight:'400', emph:'italic', upper:false },
+    'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', font:FONT_SERIF, weight:'400', emph:'italic', upper:false },
+    'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', font:FONT_SERIF, weight:'400', emph:'italic', upper:false },
     'punk':          { bg:'#B6392D', text:'#241D1A', credit:'#241D1A', accent:'#241D1A', font:FONT_PUNK,  weight:'400', emph:'none', upper:true }
   };
+
+  // Selectable font overrides (applied on top of the active theme's default font)
+  const FONT_OPTIONS = [
+    { key: '',             label: 'Theme Default' },
+    { key: 'serif',        label: 'Instrument Serif', css: `'Instrument Serif', Georgia, serif`, weight: '400' },
+    { key: 'archivo',      label: 'Archivo Black',     css: `'Archivo Black', Arial, sans-serif`, weight: '900' },
+    { key: 'montserrat',   label: 'Montserrat',        css: `'Montserrat', Arial, sans-serif`,    weight: '700' },
+    { key: 'poppins',      label: 'Poppins',           css: `'Poppins', Arial, sans-serif`,        weight: '700' },
+    { key: 'dmsans',       label: 'DM Sans',           css: `'DM Sans', Arial, sans-serif`,        weight: '700' },
+    { key: 'dmmono',       label: 'DM Mono',           css: `'DM Mono', monospace`,                weight: '500' }
+  ];
+  const FONT_MAP = Object.fromEntries(FONT_OPTIONS.filter(f => f.key).map(f => [f.key, f]));
 
   function addGrain(ctx, w, h, amount) {
     const imgData = ctx.getImageData(0, 0, w, h);
@@ -542,20 +556,38 @@
     ctx.putImageData(imgData, 0, 0);
   }
 
+  // Old-film style dust/dirt specks: scattered, variable-size dots in the
+  // opposite tone from the background (white flecks on dark, black flecks on light).
+  function addDustSpecks(ctx, w, h, dotColor, count) {
+    ctx.save();
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      const r = Math.random() * Math.random() * 2.6 + 0.3;
+      ctx.globalAlpha = 0.5 * (0.35 + Math.random() * 0.65);
+      ctx.fillStyle = dotColor;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   // Draws the quote entirely with Canvas 2D (no DOM screenshot library),
   // so it works reliably on iOS Safari where html2canvas was failing silently.
-  async function renderQuoteToCanvas(q, themeName) {
+  async function renderQuoteToCanvas(q, themeName, fontOverrideKey) {
     const T = THEME_PAINT[themeName] || THEME_PAINT.mono;
     const W = 1080, H = 1440;
     const scale = W / 420;
 
     const isPunk = themeName === 'punk';
-    const isMono = themeName === 'mono' || themeName === 'mono-inverse';
+    const isMono = themeName === 'mono' || themeName === 'mono-inverse' || themeName === 'color' || themeName === 'color-inverse';
     const handleFamily = `'DM Sans', Arial, sans-serif`;
     const scriptFamily = handleFamily;
-    const fontFamily = T.font;
-    const fontWeight = T.weight;
-    const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scale);
+    const override = fontOverrideKey ? FONT_MAP[fontOverrideKey] : null;
+    const fontFamily = override ? override.css : T.font;
+    const fontWeight = override ? override.weight : T.weight;
+    let baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scale);
     const creditFontSize = Math.round(18 * scale);
     const handleFontSize = Math.round(13 * scale);
 
@@ -571,38 +603,57 @@
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
 
+    const isLightTheme = themeName === 'mono-inverse' || themeName === 'color-inverse';
+    const speckColor = isLightTheme ? '#000000' : '#ffffff';
+
     ctx.fillStyle = T.bg;
     ctx.fillRect(0, 0, W, H);
-    addGrain(ctx, W, H, themeName === 'punk' ? 22 : 10);
+    addGrain(ctx, W, H, 45);
+    addDustSpecks(ctx, W, H, speckColor, 260);
 
     const padX = Math.round((isPunk ? 10 : 40) * scale);
     const maxWidth = W - 2 * padX;
-    const lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : (isMono ? 1.0 : 1.22)));
+    const emphWord = stripPunct(findEmphasisWord(q.text));
 
     ctx.textBaseline = 'alphabetic';
-    ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
-    const spaceWidth = ctx.measureText(' ').width;
 
-    const emphWord = stripPunct(findEmphasisWord(q.text));
-    const words = (T.upper ? q.text.toUpperCase() : q.text).split(/\s+/).filter(Boolean);
+    function layoutLines(fs) {
+      ctx.font = `${fontWeight} ${fs}px ${fontFamily}`;
+      const spaceWidth = ctx.measureText(' ').width;
+      const words = (T.upper ? q.text.toUpperCase() : q.text).split(/\s+/).filter(Boolean);
+      const lns = [];
+      let line = [];
+      let lineWidth = 0;
+      words.forEach((w) => {
+        const isEmph = emphWord && stripPunct(w) === emphWord;
+        ctx.font = (isEmph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${fs}px ${fontFamily}`;
+        const wWidth = ctx.measureText(w).width;
+        const extra = line.length ? spaceWidth : 0;
+        if (lineWidth + extra + wWidth > maxWidth && line.length) {
+          lns.push({ tokens: line, width: lineWidth });
+          line = [];
+          lineWidth = 0;
+        }
+        line.push({ text: w, emph: isEmph });
+        lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
+      });
+      if (line.length) lns.push({ tokens: line, width: lineWidth });
+      return lns;
+    }
 
-    const lines = [];
-    let line = [];
-    let lineWidth = 0;
-    words.forEach((w) => {
-      const isEmph = emphWord && stripPunct(w) === emphWord;
-      ctx.font = (isEmph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${baseFontSize}px ${fontFamily}`;
-      const wWidth = ctx.measureText(w).width;
-      const extra = line.length ? spaceWidth : 0;
-      if (lineWidth + extra + wWidth > maxWidth && line.length) {
-        lines.push({ tokens: line, width: lineWidth });
-        line = [];
-        lineWidth = 0;
+    let lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : (isMono ? 1.0 : 1.22)));
+    let lines = layoutLines(baseFontSize);
+
+    if (isPunk) {
+      const maxBlockH = H - Math.round(220 * scale);
+      let guard = 0;
+      while (lines.length * lineHeight > maxBlockH && baseFontSize > Math.round(22 * scale) && guard < 40) {
+        baseFontSize -= Math.round(2 * scale);
+        lineHeight = Math.round(baseFontSize * 0.84);
+        lines = layoutLines(baseFontSize);
+        guard++;
       }
-      line.push({ text: w, emph: isEmph });
-      lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
-    });
-    if (line.length) lines.push({ tokens: line, width: lineWidth });
+    }
 
     const hasCredit = q.credit && q.credit !== '@drewxbrown';
     const creditGap = Math.round(10 * scale) + creditFontSize;
@@ -650,22 +701,61 @@
     return canvas;
   }
 
+  const PUNK_MAX_SIZE = 84;
+  const PUNK_MIN_SIZE = 22;
+
+  // Rough starting estimate from length (fast first guess), refined below by
+  // actually measuring the rendered block against the card so it never clips.
   function punkFontSizeFor(text) {
     const len = (text || '').length;
-    if (len <= 50) return 64;
-    if (len <= 80) return 52;
-    if (len <= 115) return 43;
-    if (len <= 150) return 36;
-    return 30;
+    if (len <= 50) return PUNK_MAX_SIZE;
+    if (len <= 80) return 70;
+    if (len <= 115) return 58;
+    if (len <= 150) return 48;
+    return 40;
   }
 
   function applyPunkFontSize() {
     if (!current) return;
-    if (card.dataset.theme === 'punk') {
-      quoteText.style.fontSize = punkFontSizeFor(current.text) + 'px';
-    } else {
+    if (card.dataset.theme !== 'punk') {
       quoteText.style.fontSize = '';
+      return;
     }
+    let size = punkFontSizeFor(current.text);
+    quoteText.style.fontSize = size + 'px';
+    const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
+    let guard = 0;
+    while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 40) {
+      size -= 2;
+      quoteText.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
+
+  const fontSwitch = document.getElementById('font-switch');
+  function applyFontOverride(key) {
+    activeFontOverride = key || '';
+    const f = FONT_MAP[activeFontOverride];
+    if (f) {
+      card.style.setProperty('--theme-font', f.css);
+      quoteText.style.fontWeight = f.weight;
+    } else {
+      card.style.removeProperty('--theme-font');
+      quoteText.style.fontWeight = '';
+    }
+    localStorage.setItem('clarity-font', activeFontOverride);
+    buildFontSwitch();
+  }
+  function buildFontSwitch() {
+    fontSwitch.innerHTML = '';
+    FONT_OPTIONS.forEach((f) => {
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (activeFontOverride === f.key ? ' active' : '');
+      chip.textContent = f.label;
+      if (f.css) chip.style.fontFamily = f.css;
+      chip.onclick = () => applyFontOverride(f.key);
+      fontSwitch.appendChild(chip);
+    });
   }
 
   function render(q) {
@@ -785,7 +875,7 @@
     // Draw the shareable image ourselves (no DOM-screenshot library), so it
     // works reliably on iOS Safari instead of failing/timing out silently.
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono');
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -798,14 +888,17 @@
       img.style.cssText = 'width:100%;max-width:420px;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,0.5);display:block;';
       stage.replaceChild(img, card);
 
-      hint.textContent = 'Tap Download, or press and hold the image and tap "Add to Photos".';
+      hint.textContent = 'Downloaded. Or press and hold the image and tap "Add to Photos".';
 
       const downloadAction = document.createElement('a');
-      downloadAction.textContent = 'Download';
+      downloadAction.textContent = '⬇ Download';
       downloadAction.href = URL.createObjectURL(blob);
       downloadAction.download = fileName;
       downloadAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;text-decoration:none;display:inline-block;';
       btnRow.insertBefore(downloadAction, btnRow.firstChild);
+
+      // Trigger the download immediately, no extra tap needed.
+      downloadAction.click();
 
       if (navigator.share) {
         const shareAction = document.createElement('button');
@@ -937,6 +1030,7 @@
     applyTheme(btn.dataset.theme);
   });
   applyTheme(localStorage.getItem('clarity-theme') || 'mono');
+  applyFontOverride(localStorage.getItem('clarity-font') || '');
 
   buildFilters();
   newQuote();
