@@ -86,7 +86,7 @@
   html,body{margin:0;padding:0;height:100%;}
   body{
     font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    background:#0a0906;
+    background:#E4D9BE;
     color:var(--ink);
     min-height:100vh;
     display:flex;
@@ -94,23 +94,6 @@
     align-items:center;
     overscroll-behavior:none;
     position:relative;
-  }
-  body::after{
-    content:"";
-    position:fixed;
-    inset:-20px;
-    background-color:#8a8a8a;
-    background-image:
-      linear-gradient(45deg, #5c5c5c 25%, transparent 25%),
-      linear-gradient(-45deg, #5c5c5c 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #5c5c5c 75%),
-      linear-gradient(-45deg, transparent 75%, #5c5c5c 75%);
-    background-size:16px 16px;
-    background-position:0 0, 0 8px, 8px -8px, -8px 0px;
-    -webkit-mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%);
-    mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%);
-    filter:blur(1.5px);
-    z-index:-1;
   }
   .app-shell{
     width:100%;
@@ -303,18 +286,17 @@
     letter-spacing:0.18em;
     color:#8C958F;
   }
-  .image-row{
+  .below-image{
     width:100%;
     max-width:420px;
-    margin:-50px auto 0;
+    margin:10px auto 0;
     padding:0 14px;
     display:flex;
-    align-items:flex-end;
-    justify-content:flex-end;
+    align-items:flex-start;
+    justify-content:space-between;
     box-sizing:border-box;
-    pointer-events:none;
+    gap:10px;
   }
-  .image-row .btn-stack{ pointer-events:auto; }
   .theme-switch{
     display:flex;
     gap:10px;
@@ -351,6 +333,30 @@
     margin-top:36px;
     padding:0 20px 20px;
   }
+  .icon-col{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .icon-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    flex:0 0 auto;
+    border-radius:50%;
+    border:none;
+    background-color:#101010;
+    box-shadow:0 8px 18px -4px rgba(0,0,0,0.7);
+    color:#D9C9A3;
+    cursor:pointer;
+    transition:transform 0.15s ease;
+  }
+  .icon-btn:active{ transform:scale(0.92); }
+  .icon-btn.saved{ background-color:var(--vintage); }
+  .icon-btn.saved svg{ fill:#D9C9A3; }
   .filters{
     display:flex;
     gap:8px;
@@ -377,8 +383,8 @@
     display:flex;
     flex-direction:column;
     gap:10px;
-    width:100%;
-    max-width:300px;
+    flex:1 1 auto;
+    max-width:260px;
   }
   .toggle-stack .section-toggle{
     width:100%;
@@ -586,15 +592,6 @@
   }
   button.action:active{transform:scale(0.97);}
   #refresh-btn{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:42px;
-    height:42px;
-    flex:0 0 auto;
-    border-radius:50%;
-    border:none;
-    background-color:#101010;
     background-image:
       radial-gradient(circle at 25% 30%, rgba(255,255,255,0.2) 0 1px, transparent 1.5px),
       radial-gradient(circle at 65% 20%, rgba(255,255,255,0.15) 0 1px, transparent 1.5px),
@@ -605,20 +602,12 @@
       radial-gradient(circle at 35% 10%, rgba(255,255,255,0.08) 0 1px, transparent 1.5px),
       radial-gradient(circle at 90% 90%, rgba(255,255,255,0.08) 0 1px, transparent 1.5px);
     background-size:34px 34px;
-    box-shadow:0 8px 18px -4px rgba(0,0,0,0.7);
-    color:#D9C9A3;
-    cursor:pointer;
-    z-index:6;
-    transition:transform 0.15s ease, background 0.08s ease;
-  }
-  #refresh-btn:active{
-    transform:scale(0.92);
   }
   .card-icon-btn{
     position:absolute;
     z-index:5;
-    width:40px;
-    height:40px;
+    width:44px;
+    height:44px;
     border-radius:50%;
     display:flex;
     align-items:center;
@@ -626,39 +615,11 @@
     background:rgba(255,255,255,0.5);
     color:var(--eucalyptus);
     border:1px solid rgba(94,116,110,0.3);
-    font-size:17px;
+    font-size:20px;
     cursor:pointer;
     padding:0;
   }
-  #save-btn{ bottom:14px; left:14px; font-size:18px; }
-  #edit-btn{ top:14px; right:14px; width:44px; height:44px; font-size:20px; }
-  #save-btn.saved{
-    background:var(--vintage);
-    color:var(--warm-white);
-    border-color:var(--vintage);
-  }
-  #share-btn{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:42px;
-    height:42px;
-    flex:0 0 auto;
-    border-radius:50%;
-    border:none;
-    background-color:#101010;
-    box-shadow:0 8px 18px -4px rgba(0,0,0,0.7);
-    color:#D9C9A3;
-    cursor:pointer;
-    transition:transform 0.15s ease;
-  }
-  #share-btn:active{ transform:scale(0.92); }
-  .btn-stack{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-  }
+  #edit-btn{ top:14px; right:14px; }
   footer{
     text-align:center;
     padding-bottom:calc(env(safe-area-inset-bottom,16px) + 28px);
@@ -767,29 +728,11 @@
     <textarea id="quote-edit-input" rows="4"></textarea>
     <div id="quote-credit"></div>
     <div id="card-handle">DREW BROWN</div>
-    <button class="action card-icon-btn" id="save-btn" title="Save quote">♡</button>
     <button class="action card-icon-btn" id="edit-btn" title="Edit this text">✎</button>
   </div>
 </main>
 
-<div class="image-row">
-  <div class="btn-stack">
-    <button id="refresh-btn" title="New quote">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E67E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="23 4 23 10 17 10"/>
-        <polyline points="1 20 1 14 7 14"/>
-        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-      </svg>
-    </button>
-    <button class="action" id="share-btn" title="Download image">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#D9C9A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 4v13M6 12l6 6 6-6"/>
-      </svg>
-    </button>
-  </div>
-</div>
-
-<div class="controls">
+<div class="below-image">
   <div class="toggle-stack">
     <button class="section-toggle" id="pretty-toggle">MAKE IT PRETTY<span class="toggle-icon">+</span></button>
   <div class="collapse-panel" id="pretty-panel"><div>
@@ -832,6 +775,31 @@
     <div class="filters" id="filters"></div>
   </div></div>
     <button class="section-toggle" id="blank-slide-btn">BLANK SLIDE<span class="toggle-icon">✎</span></button>
+  </div>
+  <div class="icon-col">
+    <button class="icon-btn" id="refresh-btn" title="New quote">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E67E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/>
+        <polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="share-btn" title="Download image">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#D9C9A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v13M6 12l6 6 6-6"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="save-btn" title="Save quote">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#D9C9A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.1 20.3 4.5 12.8a4.6 4.6 0 0 1 0-6.5 4.6 4.6 0 0 1 6.5 0l1.1 1.1 1.1-1.1a4.6 4.6 0 0 1 6.5 0 4.6 4.6 0 0 1 0 6.5z"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="preview-btn" title="Preview full size">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#D9C9A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
   </div>
 </div>
 
@@ -1290,13 +1258,9 @@
     return getSaved().some(s => s.text === q.text);
   }
   function updateSaveBtn() {
-    if (card.classList.contains('editing')) return;
-    saveBtn.textContent = isSaved(current) ? '♥' : '♡';
-    saveBtn.title = 'Save quote';
     saveBtn.classList.toggle('saved', isSaved(current));
   }
   saveBtn.onclick = () => {
-    if (card.classList.contains('editing')) { saveEditMode(); return; }
     if (!current) return;
     let list = getSaved();
     if (isSaved(current)) {
@@ -1315,8 +1279,6 @@
     quoteEditInput.value = current.text;
     card.classList.add('editing');
     editBtn.textContent = '✓';
-    saveBtn.textContent = '✓';
-    saveBtn.title = 'Done editing';
     quoteEditInput.focus();
   }
   function saveEditMode() {
@@ -1439,7 +1401,7 @@
 
   card.style.cursor = 'pointer';
   card.title = 'Tap to view full size and save';
-  card.addEventListener('click', openCardOverlay);
+  document.getElementById('preview-btn').onclick = openCardOverlay;
 
   // Download button: render straight to a file and save it, no popup/overlay.
   async function downloadQuoteImage() {
