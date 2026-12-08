@@ -284,24 +284,57 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:6px;
-    background:none;
-    border:none;
+    gap:8px;
+    background:rgba(255,255,255,0.45);
+    border:1px solid rgba(94,116,110,0.25);
+    border-radius:999px;
     font-family:inherit;
     font-size:11px;
     font-weight:700;
-    letter-spacing:0.1em;
+    letter-spacing:0.08em;
     text-transform:uppercase;
     color:var(--eucalyptus-mid);
     cursor:pointer;
-    padding:4px 0;
+    padding:9px 18px;
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .section-toggle .chevron{
-    font-size:10px;
-    transition:transform 0.15s ease;
+  .section-toggle.open{
+    background:var(--vintage);
+    color:var(--warm-white);
+    border-color:var(--vintage);
   }
-  .section-toggle.open .chevron{
-    transform:rotate(180deg);
+  .section-toggle .toggle-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    border:1.5px solid currentColor;
+    font-size:11px;
+    line-height:1;
+    transition:transform 0.25s ease;
+  }
+  .section-toggle.open .toggle-icon{
+    transform:rotate(135deg);
+  }
+  .collapse-panel{
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    transition:grid-template-rows 0.28s ease, opacity 0.22s ease;
+  }
+  .collapse-panel.open{
+    grid-template-rows:1fr;
+    opacity:1;
+  }
+  .collapse-panel > div{
+    overflow:hidden;
+    min-height:0;
+  }
+  .collapse-panel .filters,
+  .collapse-panel .font-size-wrap{
+    padding-top:4px;
   }
   .font-size-row{
     display:flex;
@@ -481,18 +514,22 @@
     <button class="theme-swatch" data-theme="color-inverse" title="Gold &amp; Blue"><span class="sw-a"></span><span class="sw-b"></span></button>
     <button class="theme-swatch" data-theme="punk" title="Punk Retro"><span class="sw-a"></span><span class="sw-b"></span></button>
   </div>
-  <button class="section-toggle" id="font-toggle">FUCKIN FONT FACE <span class="chevron">▾</span></button>
-  <div class="filters" id="font-switch" style="display:none;"></div>
+  <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONT FACE</button>
+  <div class="collapse-panel" id="font-panel"><div>
+    <div class="filters" id="font-switch"></div>
+  </div></div>
 
   <div class="font-size-row">
     <span class="font-size-tag">MICRO-DICK</span>
-    <input type="range" id="font-scale-slider" min="0.6" max="1.6" step="0.1" value="1" />
+    <input type="range" id="font-scale-slider" min="0.05" max="2" step="0.05" value="1" />
     <span class="font-size-tag">BIG WOPPER</span>
   </div>
   <div id="font-scale-label" style="text-align:center;font-size:12px;color:var(--eucalyptus-mid);">100%</div>
 
-  <button class="section-toggle" id="category-toggle">FUCK WE TALKIN' BOUT TODAY <span class="chevron">▾</span></button>
-  <div class="filters" id="filters" style="display:none;"></div>
+  <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN' BOUT TODAY</button>
+  <div class="collapse-panel" id="category-panel"><div>
+    <div class="filters" id="filters"></div>
+  </div></div>
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
     <button class="action" id="refresh-btn">New Quote</button>
@@ -702,15 +739,16 @@
       return lns;
     }
 
-    let lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : (isMono ? 1.0 : 1.22)));
+    const lineHeightRatio = isPunk ? 0.84 : (isMono ? 1.0 : 1.22);
+    let lineHeight = Math.round(baseFontSize * lineHeightRatio);
     let lines = layoutLines(baseFontSize);
 
-    if (isPunk) {
+    {
       const maxBlockH = H - Math.round(220 * scale);
       let guard = 0;
-      while (lines.length * lineHeight > maxBlockH && baseFontSize > Math.round(22 * scale) && guard < 40) {
+      while (lines.length * lineHeight > maxBlockH && baseFontSize > Math.round(18 * scale) && guard < 60) {
         baseFontSize -= Math.round(2 * scale);
-        lineHeight = Math.round(baseFontSize * 0.84);
+        lineHeight = Math.round(baseFontSize * lineHeightRatio);
         lines = layoutLines(baseFontSize);
         guard++;
       }
@@ -766,9 +804,9 @@
   const PUNK_MIN_SIZE = 22;
   const BASE_SIZE = 44; // Black & White / Blue & Gold themes
 
-  const FONT_SCALE_MIN = 0.6;
-  const FONT_SCALE_MAX = 1.6;
-  const FONT_SCALE_STEP = 0.1;
+  const FONT_SCALE_MIN = 0.05;
+  const FONT_SCALE_MAX = 2.0;
+  const FONT_SCALE_STEP = 0.05;
 
   // Rough starting estimate from length (fast first guess), refined below by
   // actually measuring the rendered block against the card so it never clips.
@@ -783,15 +821,12 @@
 
   function applyPunkFontSize() {
     if (!current) return;
-    if (card.dataset.theme !== 'punk') {
-      quoteText.style.fontSize = Math.round(BASE_SIZE * fontScale) + 'px';
-      return;
-    }
-    let size = Math.round(punkFontSizeFor(current.text) * fontScale);
+    const isPunkTheme = card.dataset.theme === 'punk';
+    let size = Math.round((isPunkTheme ? punkFontSizeFor(current.text) : BASE_SIZE) * fontScale);
     quoteText.style.fontSize = size + 'px';
     const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
     let guard = 0;
-    while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 40) {
+    while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 60) {
       size -= 2;
       quoteText.style.fontSize = size + 'px';
       guard++;
@@ -1137,16 +1172,19 @@
     setFontScale(parseFloat(e.target.value));
   });
 
-  function wireSectionToggle(toggleId, panelEl) {
+  function wireSectionToggle(toggleId, panelId) {
     const btn = document.getElementById(toggleId);
+    const panel = document.getElementById(panelId);
+    const icon = btn.querySelector('.toggle-icon');
     btn.addEventListener('click', () => {
-      const isOpen = panelEl.style.display !== 'none';
-      panelEl.style.display = isOpen ? 'none' : 'flex';
-      btn.classList.toggle('open', !isOpen);
+      const willOpen = !panel.classList.contains('open');
+      panel.classList.toggle('open', willOpen);
+      btn.classList.toggle('open', willOpen);
+      if (icon) icon.textContent = willOpen ? '✕' : '+';
     });
   }
-  wireSectionToggle('font-toggle', fontSwitch);
-  wireSectionToggle('category-toggle', filtersEl);
+  wireSectionToggle('font-toggle', 'font-panel');
+  wireSectionToggle('category-toggle', 'category-panel');
 
   buildFilters();
   newQuote();
