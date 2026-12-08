@@ -96,11 +96,6 @@
     width:100%;
     max-width:480px;
     margin:16px auto 0;
-    background:rgba(243,239,232,0.5);
-    backdrop-filter:blur(2px);
-    -webkit-backdrop-filter:blur(2px);
-    border-radius:28px;
-    box-shadow:0 20px 60px -15px rgba(0,0,0,0.6);
     display:flex;
     flex-direction:column;
   }
@@ -130,6 +125,7 @@
     aspect-ratio:3/4;
     background:var(--theme-bg);
     border-radius:4px;
+    border:3px solid var(--warm-white);
     padding:48px 40px;
     text-align:center;
     box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
@@ -184,7 +180,7 @@
     opacity:0.5;
     mix-blend-mode:multiply;
   }
-  #card > *:not(#grain):not(#specks):not(#card-handle){ position:relative; z-index:2; }
+  #card > *:not(#grain):not(#specks):not(#card-handle):not(#save-btn):not(#edit-btn){ position:relative; z-index:2; }
   #quote-text{
     font-family: var(--theme-font);
     font-weight:400;
@@ -312,6 +308,21 @@
     flex-wrap:wrap;
     justify-content:center;
     max-width:460px;
+  }
+  .chip-stack{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    width:100%;
+    max-width:300px;
+  }
+  .chip-stack .chip{
+    width:100%;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
   }
   .chip{
     font-size:12px;
@@ -512,16 +523,14 @@
   }
   .buttons{
     display:flex;
+    justify-content:center;
     gap:12px;
     width:100%;
     max-width:420px;
   }
   button.action{
-    flex:1;
     font-size:15px;
     font-weight:600;
-    padding:16px 0;
-    border-radius:18px;
     border:none;
     cursor:pointer;
     font-family:inherit;
@@ -532,31 +541,54 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    width:72px;
-    height:72px;
+    width:88px;
+    height:88px;
     margin:14px auto 0;
     border-radius:50%;
     border:none;
-    background:var(--vintage);
-    color:var(--warm-white);
+    background:var(--warm-white);
+    color:#1A1A1A;
     cursor:pointer;
     transition:transform 0.15s ease, background 0.08s ease;
   }
   #refresh-btn:active{
-    background:var(--vintage-dark);
-    transform:scale(0.92) rotate(-50deg);
+    background:#ddd6cb;
+    transform:scale(0.92);
   }
-  #save-btn{
+  .card-icon-btn{
+    position:absolute;
+    z-index:5;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     background:rgba(255,255,255,0.5);
     color:var(--eucalyptus);
     border:1px solid rgba(94,116,110,0.3);
-    flex:0 0 56px;
-    font-size:20px;
+    font-size:17px;
+    cursor:pointer;
+    padding:0;
   }
+  #edit-btn{ top:14px; right:14px; }
+  #save-btn{ bottom:14px; left:14px; font-size:18px; }
   #save-btn.saved{
     background:var(--vintage);
     color:var(--warm-white);
     border-color:var(--vintage);
+  }
+  #share-btn{
+    background:var(--vintage);
+    color:var(--warm-white);
+    border:none;
+    flex:0 0 auto;
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:9px 22px;
+    border-radius:999px;
   }
   footer{
     text-align:center;
@@ -665,6 +697,8 @@
     <textarea id="quote-edit-input" rows="4"></textarea>
     <div id="quote-credit"></div>
     <div id="card-handle">DREW BROWN</div>
+    <button class="action card-icon-btn" id="save-btn" title="Save quote">♡</button>
+    <button class="action card-icon-btn" id="edit-btn" title="Edit this text">✎</button>
   </div>
 </main>
 
@@ -679,28 +713,20 @@
 </div>
 
 <button id="refresh-btn" title="New quote">
-  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-    <polyline points="21 3 21 9 15 9"/>
+  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2" fill="none"/>
   </svg>
 </button>
 
 <div class="controls">
-  <button class="section-toggle" id="custom-toggle"><span class="toggle-icon">+</span> YOUR OWN TEXT</button>
-  <div class="collapse-panel" id="custom-panel"><div>
-    <div class="custom-text-wrap">
-      <textarea id="custom-text-input" placeholder="Type your own line (great for a closing CTA slide)..." rows="3"></textarea>
-      <input type="text" id="custom-credit-input" placeholder="Credit line (optional)" />
-      <button class="action" id="custom-preview-btn" style="background:var(--vintage); color:#fff; padding:10px 20px; border-radius:14px; border:none; font-size:14px; cursor:pointer;">Preview This</button>
-    </div>
-  </div></div>
+  <button class="section-toggle" id="blank-slide-btn"><span class="toggle-icon">✎</span> BLANK SLIDE</button>
 
   <div class="toggle-row">
     <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONTS</button>
     <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN BOUT</button>
   </div>
   <div class="collapse-panel" id="font-panel"><div>
-    <div class="filters" id="font-switch"></div>
+    <div class="filters chip-stack" id="font-switch"></div>
   </div></div>
   <div class="collapse-panel" id="category-panel"><div>
     <div class="filters" id="filters"></div>
@@ -734,9 +760,7 @@
   </div>
 
   <div class="buttons">
-    <button class="action" id="save-btn" title="Save quote">♡</button>
-    <button class="action" id="edit-btn" style="background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Edit this text">✎</button>
-    <button class="action" id="share-btn" style="background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Download image">⬇</button>
+    <button class="action" id="share-btn" title="Download image">⬇ Download</button>
   </div>
 </div>
 
@@ -1208,19 +1232,30 @@
 
   const editBtn = document.getElementById('edit-btn');
   const quoteEditInput = document.getElementById('quote-edit-input');
+  function enterEditMode() {
+    if (!current) return;
+    quoteEditInput.value = current.text;
+    card.classList.add('editing');
+    editBtn.textContent = '✓';
+    quoteEditInput.focus();
+  }
+  function saveEditMode() {
+    current.text = quoteEditInput.value.trim();
+    render(current);
+    card.classList.remove('editing');
+    editBtn.textContent = '✎';
+  }
   editBtn.onclick = () => {
     if (!current) return;
-    if (card.classList.contains('editing')) {
-      current.text = quoteEditInput.value.trim() || current.text;
-      render(current);
-      card.classList.remove('editing');
-      editBtn.textContent = '✎';
-    } else {
-      quoteEditInput.value = current.text;
-      card.classList.add('editing');
-      editBtn.textContent = '✓';
-      quoteEditInput.focus();
-    }
+    if (card.classList.contains('editing')) saveEditMode();
+    else enterEditMode();
+  };
+
+  const blankSlideBtn = document.getElementById('blank-slide-btn');
+  blankSlideBtn.onclick = () => {
+    current = { text: '', credit: '', category: 'custom' };
+    render(current);
+    enterEditMode();
   };
 
   let overlayOriginalParent = null;
@@ -1490,16 +1525,6 @@
     setLetterSpacingScale(parseFloat(e.target.value));
   });
 
-  const customTextInput = document.getElementById('custom-text-input');
-  const customCreditInput = document.getElementById('custom-credit-input');
-  document.getElementById('custom-preview-btn').addEventListener('click', () => {
-    const text = customTextInput.value.trim();
-    if (!text) return;
-    const credit = customCreditInput.value.trim();
-    current = { text, credit: credit || '', category: 'custom' };
-    render(current);
-  });
-
   function wireSectionToggle(toggleId, panelId) {
     const btn = document.getElementById(toggleId);
     const panel = document.getElementById(panelId);
@@ -1513,7 +1538,6 @@
   }
   wireSectionToggle('font-toggle', 'font-panel');
   wireSectionToggle('category-toggle', 'category-panel');
-  wireSectionToggle('custom-toggle', 'custom-panel');
 
   buildFilters();
   newQuote();
