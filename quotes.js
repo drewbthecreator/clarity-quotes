@@ -523,3 +523,32 @@ QUOTES.push(
   { text: "The bravest thing you can say is 'this isn't working anymore.'", category: "relationships" },
   { text: "You can love someone and still leave them where they left you.", category: "relationships" }
 );
+
+// ---- Accountability / callout (uncredited originals) ----
+QUOTES.push(
+  { text: "They keep calling you difficult because 'I don't like being told no' sounds worse.", category: "relationships" },
+  { text: "You can be hurt by what happened and still be responsible for what you did next.", category: "mindset" },
+  { text: "'That's just how I am' is often a decision dressed up as a personality.", category: "mindset" },
+  { text: "They didn't misunderstand your boundary. They understood it and hoped you'd make an exception.", category: "relationships" },
+  { text: "Missing someone doesn't mean they treated you well. It means you're still attached.", category: "selfworth" },
+  { text: "You can explain your intentions all day. People still have to live with your choices.", category: "mindset" },
+  { text: "They want credit for being honest after you found out.", category: "relationships" },
+  { text: "A bad day explains your mood. It doesn't give everyone else a job managing it.", category: "mindset" },
+  { text: "They say you changed like you were supposed to stay easy to disappoint.", category: "selfworth" },
+  { text: "You don't owe someone unlimited access just because they finally apologized.", category: "relationships" },
+  { text: "They call it 'being honest' when the truth is they wanted to hurt you.", category: "relationships" },
+  { text: "You can love someone and still be the one who keeps making the relationship harder.", category: "relationships" },
+  { text: "Their fear of losing you doesn't excuse the way they treated you when they had you.", category: "relationships" },
+  { text: "You weren't asking for too much. You were asking the wrong person to care.", category: "selfworth" },
+  { text: "They didn't 'forget' every time. At some point, you have to call it a pattern.", category: "relationships" },
+  { text: "Being sorry for the consequences isn't the same as being sorry for the choice.", category: "relationships" },
+  { text: "They want you to understand their reasons. They haven't tried to understand your hurt.", category: "relationships" },
+  { text: "You can't keep breaking trust and call their caution a communication problem.", category: "relationships" },
+  { text: "They say they hate drama, but somehow they're always at the center of it.", category: "mindset" },
+  { text: "You don't have to prove they're a bad person to admit they're bad for you.", category: "relationships" },
+  { text: "They wanted forgiveness before they were willing to be honest.", category: "relationships" },
+  { text: "'I didn't mean to' doesn't undo what you keep choosing to do.", category: "relationships" },
+  { text: "They liked your standards better when you weren't enforcing them.", category: "selfworth" },
+  { text: "You can't ask for patience while giving someone nothing to trust.", category: "relationships" },
+  { text: "Sometimes the closure is realizing they knew it hurt you and kept doing it.", category: "relationships" }
+);
