@@ -28,6 +28,13 @@
     font-style:italic;
     font-display:swap;
   }
+  @font-face{
+    font-family:'Quikens';
+    src:url('assets/fonts/Quikens-Regular.otf') format('opentype');
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
     --sage:#C6C4AC;
     --serenity:#A4BAB7;
@@ -88,22 +95,11 @@
     overscroll-behavior:none;
     position:relative;
   }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:-60px;
-    background-image:url('assets/bg-pattern.jpg');
-    background-size:280px;
-    background-repeat:repeat;
-    filter:blur(1.5px) saturate(0.85);
-    opacity:0.4;
-    z-index:-2;
-  }
   body::after{
     content:"";
     position:fixed;
     inset:0;
-    background: radial-gradient(circle at 30% 20%, rgba(12,11,8,0.7), rgba(6,5,4,0.85) 60%, rgba(2,2,2,0.94) 130%);
+    background:#0a0906;
     z-index:-1;
   }
   .app-shell{
@@ -322,21 +318,6 @@
     flex-wrap:wrap;
     justify-content:center;
     max-width:460px;
-  }
-  .chip-stack{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    width:100%;
-    max-width:300px;
-  }
-  .chip-stack .chip{
-    width:100%;
-    height:44px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-sizing:border-box;
   }
   .chip{
     font-size:12px;
@@ -571,7 +552,7 @@
     justify-content:center;
     width:112px;
     height:112px;
-    margin:14px auto 22px;
+    margin:14px auto 44px;
     border-radius:50%;
     border:2px solid #000000;
     background-color:#9c3c29;
@@ -584,7 +565,7 @@
       radial-gradient(circle at 60% 40%, rgba(0,0,0,0.12) 0 1px, transparent 1.5px),
       radial-gradient(circle at 30% 10%, rgba(0,0,0,0.1) 0 1px, transparent 1.5px);
     background-size:140px 140px;
-    box-shadow:inset 0 2px 6px rgba(0,0,0,0.35), inset 0 -3px 10px rgba(0,0,0,0.25), 0 6px 16px -4px rgba(0,0,0,0.5);
+    box-shadow:0 6px 16px -4px rgba(0,0,0,0.5);
     color:#1A1A1A;
     cursor:pointer;
     transition:transform 0.15s ease, background 0.08s ease;
@@ -755,11 +736,7 @@
 
 <div class="controls">
   <div class="toggle-stack">
-    <button class="section-toggle" id="blank-slide-btn">BLANK SLIDE<span class="toggle-icon">✎</span></button>
     <button class="section-toggle" id="pretty-toggle">MAKE IT PRETTY<span class="toggle-icon">+</span></button>
-    <button class="section-toggle" id="font-toggle">FUCKIN FONTS<span class="toggle-icon">+</span></button>
-    <button class="section-toggle" id="category-toggle">FUCK WE TALKIN BOUT<span class="toggle-icon">+</span></button>
-  </div>
   <div class="collapse-panel" id="pretty-panel"><div>
     <div class="deck-panel">
       <div class="deck-row">
@@ -788,12 +765,16 @@
       <div class="deck-caption">TUNED FOR THE SHAPE OF YOUR WORDS</div>
     </div>
   </div></div>
+    <button class="section-toggle" id="font-toggle">FUCKIN FONTS<span class="toggle-icon">+</span></button>
   <div class="collapse-panel" id="font-panel"><div>
-    <div class="filters chip-stack" id="font-switch"></div>
+    <div class="filters" id="font-switch"></div>
   </div></div>
+    <button class="section-toggle" id="category-toggle">FUCK WE TALKIN BOUT<span class="toggle-icon">+</span></button>
   <div class="collapse-panel" id="category-panel"><div>
     <div class="filters" id="filters"></div>
   </div></div>
+    <button class="section-toggle" id="blank-slide-btn">BLANK SLIDE<span class="toggle-icon">✎</span></button>
+  </div>
 
   <div class="buttons">
     <button class="action" id="share-btn" title="Download image">⬇ Download</button>
@@ -906,7 +887,8 @@
     { key: 'poppins',      label: 'Poppins',           css: `'Poppins', Arial, sans-serif`,        weight: '700' },
     { key: 'dmsans',       label: 'DM Sans',           css: `'DM Sans', Arial, sans-serif`,        weight: '700' },
     { key: 'dmmono',       label: 'DM Mono',           css: `'DM Mono', monospace`,                weight: '500' },
-    { key: 'retromajestic',label: 'Retro Majestic',    css: `'Retro Majestic', Georgia, serif`,    weight: '400' }
+    { key: 'retromajestic',label: 'Retro Majestic',    css: `'Retro Majestic', Georgia, serif`,    weight: '400' },
+    { key: 'quikens',      label: 'Quikens',           css: `'Quikens', Georgia, serif`,           weight: '400' }
   ];
   const FONT_MAP = Object.fromEntries(FONT_OPTIONS.filter(f => f.key).map(f => [f.key, f]));
 
