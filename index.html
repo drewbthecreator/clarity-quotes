@@ -59,6 +59,7 @@
     --theme-credit:#241D1A;
     --theme-accent:#241D1A;
     --theme-font: 'Bagel Fat One', cursive;
+    padding:28px 14px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;}
@@ -172,7 +173,9 @@
     transform:scaleY(1);
     letter-spacing:0;
     text-transform:uppercase;
-    line-height:1.02;
+    line-height:0.84;
+    font-size:46px;
+    text-align:center;
   }
   #card[data-theme="punk"] #quote-text em{
     font-style:normal;
@@ -538,10 +541,11 @@
     const W = 1080, H = 1440;
     const scale = W / 420;
 
+    const isPunk = themeName === 'punk';
     const scriptFamily = `'Reenie Beanie', cursive`;
     const fontFamily = T.font;
     const fontWeight = T.weight;
-    const baseFontSize = Math.round(32 * scale);
+    const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : 32) * scale);
     const creditFontSize = Math.round(16 * scale);
     const handleFontSize = Math.round(21 * scale);
 
@@ -561,9 +565,9 @@
     ctx.fillRect(0, 0, W, H);
     addGrain(ctx, W, H, themeName === 'punk' ? 22 : 10);
 
-    const padX = Math.round(40 * scale);
+    const padX = Math.round((isPunk ? 14 : 40) * scale);
     const maxWidth = W - 2 * padX;
-    const lineHeight = Math.round(baseFontSize * 1.22);
+    const lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : 1.22));
 
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
@@ -581,14 +585,14 @@
       const wWidth = ctx.measureText(w).width;
       const extra = line.length ? spaceWidth : 0;
       if (lineWidth + extra + wWidth > maxWidth && line.length) {
-        lines.push(line);
+        lines.push({ tokens: line, width: lineWidth });
         line = [];
         lineWidth = 0;
       }
       line.push({ text: w, emph: isEmph });
       lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
     });
-    if (line.length) lines.push(line);
+    if (line.length) lines.push({ tokens: line, width: lineWidth });
 
     const hasCredit = q.credit && q.credit !== '@drewxbrown';
     const creditGap = Math.round(10 * scale) + creditFontSize;
@@ -596,9 +600,9 @@
     let y = Math.round(H / 2 - textBlockHeight / 2 + baseFontSize * 0.78);
 
     lines.forEach((ln) => {
-      let x = padX;
-      ln.forEach((tok, j) => {
-        const text = tok.text + (j < ln.length - 1 ? ' ' : '');
+      let x = isPunk ? padX + (maxWidth - ln.width) / 2 : padX;
+      ln.tokens.forEach((tok, j) => {
+        const text = tok.text + (j < ln.tokens.length - 1 ? ' ' : '');
         ctx.font = (tok.emph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${baseFontSize}px ${fontFamily}`;
         ctx.fillStyle = T.text;
         ctx.fillText(text, x, y);
@@ -621,7 +625,9 @@
       ctx.font = `400 ${creditFontSize}px ${scriptFamily}`;
       ctx.fillStyle = T.credit;
       ctx.globalAlpha = 0.6;
-      ctx.fillText('— ' + q.credit, padX, y - lineHeight + lineHeight * 0.4 + creditFontSize);
+      const creditText = '— ' + q.credit;
+      const creditX = isPunk ? Math.round((W - ctx.measureText(creditText).width) / 2) : padX;
+      ctx.fillText(creditText, creditX, y - lineHeight + lineHeight * 0.4 + creditFontSize);
       ctx.globalAlpha = 1;
     }
 
@@ -633,10 +639,29 @@
     return canvas;
   }
 
+  function punkFontSizeFor(text) {
+    const len = (text || '').length;
+    if (len <= 50) return 46;
+    if (len <= 80) return 38;
+    if (len <= 115) return 32;
+    if (len <= 150) return 27;
+    return 23;
+  }
+
+  function applyPunkFontSize() {
+    if (!current) return;
+    if (card.dataset.theme === 'punk') {
+      quoteText.style.fontSize = punkFontSizeFor(current.text) + 'px';
+    } else {
+      quoteText.style.fontSize = '';
+    }
+  }
+
   function render(q) {
     quoteText.innerHTML = emphasize(q.text);
     const showCredit = q.credit && q.credit !== '@drewxbrown';
     quoteCredit.textContent = showCredit ? ('— ' + q.credit) : '';
+    applyPunkFontSize();
     updateSaveBtn();
   }
 
@@ -886,6 +911,7 @@
     themeSwitch.querySelectorAll('.theme-swatch').forEach((b) => {
       b.classList.toggle('active', b.dataset.theme === theme);
     });
+    applyPunkFontSize();
   }
   themeSwitch.addEventListener('click', (e) => {
     const btn = e.target.closest('.theme-swatch');
