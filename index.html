@@ -54,10 +54,10 @@
     --theme-font: 'Archivo Black', Georgia, serif;
   }
   #card[data-theme="punk"]{
-    --theme-bg:#D8432E;
-    --theme-text:#1C120B;
-    --theme-credit:#2A1A10;
-    --theme-accent:#1C120B;
+    --theme-bg:#F43F46;
+    --theme-text:#241D1A;
+    --theme-credit:#241D1A;
+    --theme-accent:#241D1A;
     --theme-font: 'Bagel Fat One', cursive;
   }
   *{box-sizing:border-box;}
@@ -236,8 +236,8 @@
   .theme-swatch[data-theme="color"] .sw-b{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-a{ background:#E8CE94; }
   .theme-swatch[data-theme="color-inverse"] .sw-b{ background:#272A5F; }
-  .theme-swatch[data-theme="punk"] .sw-a{ background:#D8432E; }
-  .theme-swatch[data-theme="punk"] .sw-b{ background:#1C120B; }
+  .theme-swatch[data-theme="punk"] .sw-a{ background:#F43F46; }
+  .theme-swatch[data-theme="punk"] .sw-b{ background:#241D1A; }
   .theme-swatch.active{ border-color:var(--vintage); }
   .controls{
     display:flex;
@@ -518,7 +518,7 @@
     'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', font:FONT_SERIF, weight:'400', emph:'italic',     upper:false },
     'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
     'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', font:FONT_SANS,  weight:'900', emph:'underline', upper:false },
-    'punk':          { bg:'#D8432E', text:'#1C120B', credit:'#2A1A10', accent:'#1C120B', font:FONT_PUNK,  weight:'400', emph:'underline', upper:true }
+    'punk':          { bg:'#F43F46', text:'#241D1A', credit:'#241D1A', accent:'#241D1A', font:FONT_PUNK,  weight:'400', emph:'underline', upper:true }
   };
 
   function addGrain(ctx, w, h, amount) {
@@ -559,7 +559,7 @@
 
     ctx.fillStyle = T.bg;
     ctx.fillRect(0, 0, W, H);
-    addGrain(ctx, W, H, 10);
+    addGrain(ctx, W, H, themeName === 'punk' ? 22 : 10);
 
     const padX = Math.round(40 * scale);
     const maxWidth = W - 2 * padX;
