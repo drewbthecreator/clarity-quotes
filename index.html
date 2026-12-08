@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&family=Bagel+Fat+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Archivo+Black&family=Bagel+Fat+One&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Clarity" />
@@ -202,8 +202,8 @@
     position:absolute;
     right:14px;
     bottom:18px;
-    font-family:'Reenie Beanie', cursive;
-    font-size:21px;
+    font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size:13px;
     font-weight:700;
     letter-spacing:0.02em;
     color:var(--theme-accent);
@@ -547,17 +547,18 @@
     const isPunk = themeName === 'punk';
     const isMono = themeName === 'mono' || themeName === 'mono-inverse';
     const scriptFamily = `'Reenie Beanie', cursive`;
+    const handleFamily = `'DM Sans', Arial, sans-serif`;
     const fontFamily = T.font;
     const fontWeight = T.weight;
     const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 38 : 32)) * scale);
     const creditFontSize = Math.round(16 * scale);
-    const handleFontSize = Math.round(21 * scale);
+    const handleFontSize = Math.round(13 * scale);
 
     await Promise.all([
       document.fonts.load(`${fontWeight} ${baseFontSize}px ${fontFamily}`),
       document.fonts.load(`italic ${fontWeight} ${baseFontSize}px ${fontFamily}`),
       document.fonts.load(`400 ${creditFontSize}px ${scriptFamily}`),
-      document.fonts.load(`700 ${handleFontSize}px ${scriptFamily}`)
+      document.fonts.load(`700 ${handleFontSize}px ${handleFamily}`)
     ]).catch(() => {});
     try { await document.fonts.ready; } catch (e) {}
 
@@ -635,7 +636,7 @@
       ctx.globalAlpha = 1;
     }
 
-    ctx.font = `700 ${handleFontSize}px ${scriptFamily}`;
+    ctx.font = `700 ${handleFontSize}px ${handleFamily}`;
     ctx.textAlign = 'right';
     ctx.fillText('@drewxbrown', W - Math.round(14 * scale), H - Math.round(18 * scale));
     ctx.textAlign = 'left';
