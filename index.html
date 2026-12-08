@@ -191,7 +191,7 @@
   #quote-credit{
     font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
     font-weight:700;
-    font-size:18px;
+    font-size:14px;
     color:var(--theme-credit);
     text-align:left;
     font-style:normal;
@@ -626,7 +626,7 @@
     const fontFamily = override ? override.css : T.font;
     const fontWeight = override ? override.weight : T.weight;
     let baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 44 : 32)) * scaleMul * scale);
-    const creditFontSize = Math.round(18 * scale);
+    const creditFontSize = Math.round(14 * scale);
     const handleFontSize = Math.round(13 * scale);
 
     await Promise.all([
