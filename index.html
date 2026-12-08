@@ -436,9 +436,7 @@
   </div>
 </div>
 
-<script src="quotes.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script>
+<script src="quotes.js"></script><script>
   // Edit this to your real Instagram handle:
   const cardWordmark = document.getElementById('card-wordmark');
   cardWordmark.textContent = 'x';
@@ -493,6 +491,146 @@
       return text.slice(0, idx) + '<em>' + word + '</em>' + text.slice(idx + word.length);
     }
     return text;
+  }
+
+  function findEmphasisWord(text) {
+    const m = text.match(EMPHASIS_RE);
+    if (m) return m[0];
+    const fallback = text.match(/([A-Za-z']+)([.!?]*['"]*)\s*$/);
+    if (fallback) return fallback[1];
+    return '';
+  }
+
+  function stripPunct(s) {
+    return (s || '').replace(/[^A-Za-z']/g, '').toLowerCase();
+  }
+
+  const THEME_PAINT = {
+    'mono':          { bg:'#0a0a0a', text:'#F3EFE8', credit:'#8A8378', accent:'#5A564E', serif:true,  emph:'italic' },
+    'mono-inverse':  { bg:'#F2EDE4', text:'#1A1A1A', credit:'#6B655A', accent:'#8F3717', serif:true,  emph:'italic' },
+    'color':         { bg:'#272A5F', text:'#E8CE94', credit:'#C7A94F', accent:'#C7A94F', serif:false, emph:'underline' },
+    'color-inverse': { bg:'#E8CE94', text:'#272A5F', credit:'#55588F', accent:'#272A5F', serif:false, emph:'underline' }
+  };
+
+  function addGrain(ctx, w, h, amount) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const n = (Math.random() - 0.5) * amount;
+      data[i] += n; data[i + 1] += n; data[i + 2] += n;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  // Draws the quote entirely with Canvas 2D (no DOM screenshot library),
+  // so it works reliably on iOS Safari where html2canvas was failing silently.
+  async function renderQuoteToCanvas(q, themeName) {
+    const T = THEME_PAINT[themeName] || THEME_PAINT.mono;
+    const W = 1080, H = 1440;
+    const scale = W / 420;
+
+    const serifFamily = `'Instrument Serif', Georgia, serif`;
+    const sansFamily = `'Archivo Black', Arial, sans-serif`;
+    const scriptFamily = `'Reenie Beanie', cursive`;
+    const fontFamily = T.serif ? serifFamily : sansFamily;
+    const fontWeight = T.serif ? '400' : '900';
+    const baseFontSize = Math.round(32 * scale);
+    const creditFontSize = Math.round(16 * scale);
+    const handleFontSize = Math.round(21 * scale);
+    const wordmarkFontSize = Math.round(32 * scale);
+
+    await Promise.all([
+      document.fonts.load(`${fontWeight} ${baseFontSize}px ${fontFamily}`),
+      document.fonts.load(`italic ${fontWeight} ${baseFontSize}px ${fontFamily}`),
+      document.fonts.load(`400 ${creditFontSize}px ${scriptFamily}`),
+      document.fonts.load(`700 ${handleFontSize}px ${scriptFamily}`),
+      document.fonts.load(`700 ${wordmarkFontSize}px ${scriptFamily}`)
+    ]).catch(() => {});
+    try { await document.fonts.ready; } catch (e) {}
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = T.bg;
+    ctx.fillRect(0, 0, W, H);
+    addGrain(ctx, W, H, 10);
+
+    const padX = Math.round(40 * scale);
+    const maxWidth = W - 2 * padX;
+    const lineHeight = Math.round(baseFontSize * 1.22);
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
+    const spaceWidth = ctx.measureText(' ').width;
+
+    const emphWord = stripPunct(findEmphasisWord(q.text));
+    const words = q.text.split(/\s+/).filter(Boolean);
+
+    const lines = [];
+    let line = [];
+    let lineWidth = 0;
+    words.forEach((w) => {
+      const isEmph = emphWord && stripPunct(w) === emphWord;
+      ctx.font = (isEmph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${baseFontSize}px ${fontFamily}`;
+      const wWidth = ctx.measureText(w).width;
+      const extra = line.length ? spaceWidth : 0;
+      if (lineWidth + extra + wWidth > maxWidth && line.length) {
+        lines.push(line);
+        line = [];
+        lineWidth = 0;
+      }
+      line.push({ text: w, emph: isEmph });
+      lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
+    });
+    if (line.length) lines.push(line);
+
+    const hasCredit = q.credit && q.credit !== '@drewxbrown';
+    const creditGap = Math.round(10 * scale) + creditFontSize;
+    const textBlockHeight = lines.length * lineHeight + (hasCredit ? creditGap : 0);
+    let y = Math.round(H / 2 - textBlockHeight / 2 + baseFontSize * 0.78);
+
+    lines.forEach((ln) => {
+      let x = padX;
+      ln.forEach((tok, j) => {
+        const text = tok.text + (j < ln.length - 1 ? ' ' : '');
+        ctx.font = (tok.emph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${baseFontSize}px ${fontFamily}`;
+        ctx.fillStyle = T.text;
+        ctx.fillText(text, x, y);
+        if (tok.emph && T.emph === 'underline') {
+          const wordW = ctx.measureText(tok.text).width;
+          const underlineY = y + Math.round(baseFontSize * 0.14);
+          ctx.strokeStyle = T.text;
+          ctx.lineWidth = Math.max(2, Math.round(3 * (scale / 2.571)));
+          ctx.beginPath();
+          ctx.moveTo(x, underlineY);
+          ctx.lineTo(x + wordW, underlineY);
+          ctx.stroke();
+        }
+        x += ctx.measureText(text).width;
+      });
+      y += lineHeight;
+    });
+
+    if (hasCredit) {
+      ctx.font = `400 ${creditFontSize}px ${scriptFamily}`;
+      ctx.fillStyle = T.credit;
+      ctx.globalAlpha = 0.6;
+      ctx.fillText('— ' + q.credit, padX, y - lineHeight + lineHeight * 0.4 + creditFontSize);
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.font = `700 ${wordmarkFontSize}px ${scriptFamily}`;
+    ctx.fillStyle = T.accent;
+    ctx.textAlign = 'center';
+    ctx.fillText('x', W / 2, H - Math.round(14 * scale));
+
+    ctx.font = `700 ${handleFontSize}px ${scriptFamily}`;
+    ctx.textAlign = 'right';
+    ctx.fillText('@drewxbrown', W - Math.round(14 * scale), H - Math.round(18 * scale));
+    ctx.textAlign = 'left';
+
+    return canvas;
   }
 
   function render(q) {
@@ -601,14 +739,10 @@
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCardOverlay(); });
     document.body.appendChild(overlay);
 
-    // Opportunistically upgrade to a real saveable image in the background.
-    // If this fails or is slow, the live card above still works for a screenshot.
+    // Draw the shareable image ourselves (no DOM-screenshot library), so it
+    // works reliably on iOS Safari instead of failing/timing out silently.
     try {
-      const bg = getComputedStyle(card).backgroundColor || '#0a0a0a';
-      const targetScale = 1080 / card.offsetWidth;
-      const canvasPromise = html2canvas(card, { backgroundColor: bg, scale: targetScale, allowTaint: true });
-      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 6000));
-      const canvas = await Promise.race([canvasPromise, timeout]);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono');
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
