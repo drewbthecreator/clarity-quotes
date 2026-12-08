@@ -28,7 +28,7 @@
     --vintage-dark:#8F3717;
     --theme-bg:#0a0a0a;
     --theme-text:#F3EFE8;
-    --theme-credit:#5B564C;
+    --theme-credit:#8A8378;
     --theme-accent:#5A564E;
     --theme-font: 'Instrument Serif', Georgia, serif;
   }
@@ -86,7 +86,7 @@
   #card{
     width:100%;
     max-width:420px;
-    aspect-ratio:4/5;
+    aspect-ratio:3/4;
     background:var(--theme-bg);
     border-radius:4px;
     padding:48px 40px;
@@ -605,13 +605,14 @@
     // If this fails or is slow, the live card above still works for a screenshot.
     try {
       const bg = getComputedStyle(card).backgroundColor || '#0a0a0a';
-      const canvasPromise = html2canvas(card, { backgroundColor: bg, scale: 2, allowTaint: true });
+      const targetScale = 1080 / card.offsetWidth;
+      const canvasPromise = html2canvas(card, { backgroundColor: bg, scale: targetScale, allowTaint: true });
       const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 6000));
       const canvas = await Promise.race([canvasPromise, timeout]);
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
-      const dataUrl = canvas.toDataURL('image/png');
-      const fileName = `clarity-quote-${Date.now()}.png`;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const fileName = `clarity-quote-${Date.now()}.jpg`;
 
       if (!document.getElementById('card-overlay')) return; // closed before this finished
 
@@ -620,15 +621,22 @@
       img.style.cssText = 'width:100%;max-width:420px;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,0.5);display:block;';
       stage.replaceChild(img, card);
 
-      hint.textContent = 'Press and hold the image, then tap "Add to Photos" or "Save Image".';
+      hint.textContent = 'Tap Download, or press and hold the image and tap "Add to Photos".';
+
+      const downloadAction = document.createElement('a');
+      downloadAction.textContent = 'Download';
+      downloadAction.href = URL.createObjectURL(blob);
+      downloadAction.download = fileName;
+      downloadAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;text-decoration:none;display:inline-block;';
+      btnRow.insertBefore(downloadAction, btnRow.firstChild);
 
       if (navigator.share) {
         const shareAction = document.createElement('button');
         shareAction.textContent = 'Share / Save';
-        shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:none;background:var(--vintage);color:#fff;font-size:14px;';
+        shareAction.style.cssText = 'padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#EDE7E0;font-size:14px;';
         shareAction.onclick = async () => {
           try {
-            const file = new File([blob], fileName, { type: 'image/png' });
+            const file = new File([blob], fileName, { type: 'image/jpeg' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({ files: [file] });
             }
