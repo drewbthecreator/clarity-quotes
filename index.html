@@ -161,6 +161,10 @@
     transform:scaleY(1);
     letter-spacing:-0.01em;
   }
+  #card[data-theme="mono"] #quote-text,
+  #card[data-theme="mono-inverse"] #quote-text{
+    font-size:38px;
+  }
   #card[data-theme="color"] #quote-text em,
   #card[data-theme="color-inverse"] #quote-text em{
     font-style:normal;
@@ -540,10 +544,11 @@
     const scale = W / 420;
 
     const isPunk = themeName === 'punk';
+    const isMono = themeName === 'mono' || themeName === 'mono-inverse';
     const scriptFamily = `'Reenie Beanie', cursive`;
     const fontFamily = T.font;
     const fontWeight = T.weight;
-    const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : 32) * scale);
+    const baseFontSize = Math.round((isPunk ? punkFontSizeFor(q.text) : (isMono ? 38 : 32)) * scale);
     const creditFontSize = Math.round(16 * scale);
     const handleFontSize = Math.round(21 * scale);
 
