@@ -65,11 +65,12 @@
   html,body{margin:0;padding:0;height:100%;}
   body{
     font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    background:#15130F;
-    color:var(--warm-white);
+    background:#0a0906;
+    color:var(--ink);
     min-height:100vh;
     display:flex;
     flex-direction:column;
+    align-items:center;
     overscroll-behavior:none;
     position:relative;
   }
@@ -81,15 +82,25 @@
     background-size:280px;
     background-repeat:repeat;
     filter:blur(1.5px) saturate(0.85);
-    opacity:0.5;
+    opacity:0.4;
     z-index:-2;
   }
   body::after{
     content:"";
     position:fixed;
     inset:0;
-    background: radial-gradient(circle at 30% 20%, rgba(20,18,14,0.55), rgba(10,9,7,0.72) 60%, rgba(5,5,4,0.85) 130%);
+    background: radial-gradient(circle at 30% 20%, rgba(12,11,8,0.7), rgba(6,5,4,0.85) 60%, rgba(2,2,2,0.94) 130%);
     z-index:-1;
+  }
+  .app-shell{
+    width:100%;
+    max-width:480px;
+    margin:16px auto;
+    background:var(--warm-white);
+    border-radius:28px;
+    box-shadow:0 20px 60px -15px rgba(0,0,0,0.6);
+    display:flex;
+    flex-direction:column;
   }
   header{
     padding:calc(env(safe-area-inset-top,20px) + 22px) 20px 8px;
@@ -101,7 +112,7 @@
     font-size:15px;
     letter-spacing:0.12em;
     text-transform:uppercase;
-    color:var(--warm-white);
+    color:var(--eucalyptus);
     opacity:0.92;
   }
   main{
@@ -188,6 +199,21 @@
   #quote-text em{
     font-style:italic;
   }
+  #quote-edit-input{
+    display:none;
+    width:100%;
+    font-family:var(--theme-font);
+    font-size:28px;
+    line-height:1.25;
+    color:var(--theme-text);
+    background:rgba(128,128,128,0.12);
+    border:1px dashed var(--theme-accent);
+    border-radius:6px;
+    padding:8px;
+    resize:vertical;
+  }
+  #card.editing #quote-text{ display:none; }
+  #card.editing #quote-edit-input{ display:block; }
   #card[data-theme="mono"] #quote-text,
   #card[data-theme="mono-inverse"] #quote-text,
   #card[data-theme="color"] #quote-text,
@@ -289,9 +315,9 @@
     font-size:12px;
     padding:7px 14px;
     border-radius:999px;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.22);
-    color:var(--warm-white);
+    background:rgba(94,116,110,0.1);
+    border:1px solid rgba(94,116,110,0.25);
+    color:var(--eucalyptus-mid);
     cursor:pointer;
     user-select:none;
   }
@@ -312,15 +338,15 @@
     align-items:center;
     justify-content:center;
     gap:8px;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.22);
+    background:rgba(94,116,110,0.1);
+    border:1px solid rgba(94,116,110,0.25);
     border-radius:999px;
     font-family:inherit;
     font-size:11px;
     font-weight:800;
     letter-spacing:0.08em;
     text-transform:uppercase;
-    color:var(--warm-white);
+    color:var(--eucalyptus-mid);
     cursor:pointer;
     padding:9px 14px;
     transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -389,7 +415,7 @@
     color:#D8AE4E;
     opacity:0.9;
     white-space:nowrap;
-    width:48px;
+    width:58px;
     flex:0 0 auto;
   }
   .deck-readout{
@@ -409,17 +435,16 @@
     width:32px;
     height:32px;
     border-radius:50%;
-    border:1px solid #140d08;
-    background:radial-gradient(circle at 35% 30%, #e3cc96, #ad8440 60%, #5c4420);
-    color:#2a1d14;
+    border:1px solid #D8AE4E;
+    background:#D8AE4E;
+    color:#241810;
     font-weight:700;
     font-size:13px;
     line-height:1;
     cursor:pointer;
-    box-shadow:0 2px 3px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.45);
     flex:0 0 auto;
   }
-  .deck-btn:active{ transform:translateY(1px); box-shadow:inset 0 1px 2px rgba(0,0,0,0.5); }
+  .deck-btn:active{ background:#c29c42; }
   .tuner-track{
     flex:1;
     display:flex;
@@ -439,20 +464,19 @@
   }
   .tuner-track input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:22px;
-    height:22px;
+    width:20px;
+    height:20px;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #f3d98a, #b9842f 60%, #5a4420);
-    border:1px solid #2a1d14;
-    box-shadow:0 2px 4px rgba(0,0,0,0.6);
+    background:#D8AE4E;
+    border:1px solid #241810;
     cursor:pointer;
   }
   .tuner-track input[type="range"]::-moz-range-thumb{
-    width:22px;
-    height:22px;
+    width:20px;
+    height:20px;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #f3d98a, #b9842f 60%, #5a4420);
-    border:1px solid #2a1d14;
+    background:#D8AE4E;
+    border:1px solid #241810;
     cursor:pointer;
   }
   .deck-caption{
@@ -536,10 +560,10 @@
     text-align:center;
     padding-bottom:calc(env(safe-area-inset-bottom,16px) + 28px);
     font-size:11px;
-    color:var(--warm-white);
-    opacity:0.55;
+    color:var(--muted);
+    opacity:0.7;
   }
-  footer a{color:var(--warm-white); text-decoration:underline; cursor:pointer; opacity:0.9;}
+  footer a{color:var(--eucalyptus-mid); text-decoration:underline; cursor:pointer;}
 
   #install-banner{
     display:none;
@@ -625,6 +649,8 @@
 </head>
 <body>
 
+<div class="app-shell">
+
 <header>
   <div class="wordmark">Drew Brown</div>
 </header>
@@ -634,6 +660,7 @@
     <div id="grain"></div>
     <div id="specks"></div>
     <p id="quote-text">Loading…</p>
+    <textarea id="quote-edit-input" rows="4"></textarea>
     <div id="quote-credit"></div>
     <div id="card-handle">DREW BROWN</div>
   </div>
@@ -655,7 +682,7 @@
   </button>
   <div class="toggle-row">
     <button class="section-toggle" id="font-toggle"><span class="toggle-icon">+</span> FUCKIN FONTS</button>
-    <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCKIN TALKIN BOUT</button>
+    <button class="section-toggle" id="category-toggle"><span class="toggle-icon">+</span> FUCK WE TALKIN BOUT</button>
   </div>
   <div class="collapse-panel" id="font-panel"><div>
     <div class="filters" id="font-switch"></div>
@@ -663,29 +690,6 @@
   <div class="collapse-panel" id="category-panel"><div>
     <div class="filters" id="filters"></div>
   </div></div>
-
-  <div class="deck-panel">
-    <div class="deck-row">
-      <span class="deck-label">SIZE</span>
-      <button class="deck-btn" id="font-scale-down" title="Smaller text">▼</button>
-      <span class="deck-readout" id="font-scale-label">100%</span>
-      <button class="deck-btn" id="font-scale-up" title="Bigger text">▲</button>
-    </div>
-    <div class="deck-row">
-      <span class="deck-label"></span>
-      <div class="tuner-track">
-        <input type="range" id="font-scale-slider" min="0.05" max="2" step="0.05" value="1" />
-      </div>
-    </div>
-    <div class="deck-row">
-      <span class="deck-label">LINE HT</span>
-      <div class="tuner-track">
-        <input type="range" id="line-height-slider" min="0.6" max="1.6" step="0.02" value="1" />
-      </div>
-      <span class="deck-readout" id="line-height-label">100%</span>
-    </div>
-    <div class="deck-caption">TUNED FOR THE SHAPE OF YOUR WORDS</div>
-  </div>
 
   <button class="section-toggle" id="custom-toggle"><span class="toggle-icon">+</span> YOUR OWN TEXT</button>
   <div class="collapse-panel" id="custom-panel"><div>
@@ -695,8 +699,37 @@
       <button class="action" id="custom-preview-btn" style="background:var(--vintage); color:#fff; padding:10px 20px; border-radius:14px; border:none; font-size:14px; cursor:pointer;">Preview This</button>
     </div>
   </div></div>
+
+  <div class="deck-panel">
+    <div class="deck-row">
+      <span class="deck-label">SIZE</span>
+      <button class="deck-btn" id="font-scale-down" title="Smaller text">▼</button>
+      <div class="tuner-track">
+        <input type="range" id="font-scale-slider" min="0.05" max="2" step="0.05" value="1" />
+      </div>
+      <button class="deck-btn" id="font-scale-up" title="Bigger text">▲</button>
+      <span class="deck-readout" id="font-scale-label">100%</span>
+    </div>
+    <div class="deck-row">
+      <span class="deck-label">LINE HT</span>
+      <div class="tuner-track">
+        <input type="range" id="line-height-slider" min="0.6" max="1.6" step="0.02" value="1" />
+      </div>
+      <span class="deck-readout" id="line-height-label">100%</span>
+    </div>
+    <div class="deck-row">
+      <span class="deck-label">LETTER SP</span>
+      <div class="tuner-track">
+        <input type="range" id="letter-spacing-slider" min="-0.02" max="0.08" step="0.005" value="0" />
+      </div>
+      <span class="deck-readout" id="letter-spacing-label">0</span>
+    </div>
+    <div class="deck-caption">TUNED FOR THE SHAPE OF YOUR WORDS</div>
+  </div>
+
   <div class="buttons">
     <button class="action" id="save-btn" title="Save quote">♡</button>
+    <button class="action" id="edit-btn" style="background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Edit this text">✎</button>
     <button class="action" id="share-btn" style="background:rgba(255,255,255,0.5); color:var(--eucalyptus); border:1px solid rgba(94,116,110,0.3);" title="Download image">⬇</button>
   </div>
 </div>
@@ -704,6 +737,8 @@
 <footer>
   <a id="saved-link">Saved quotes</a> · tap the regenerate icon for a new one
 </footer>
+
+</div>
 
 <div id="install-banner">
   Add Clarity to your Home Screen for one-tap daily quotes.
@@ -731,6 +766,7 @@
   let activeFontOverride = '';
   let fontScale = 1;
   let lineHeightScale = 1;
+  let letterSpacingScale = 0;
 
   function pool() {
     if (activeFilters.has('liked')) return getSaved();
@@ -838,9 +874,10 @@
 
   // Draws the quote entirely with Canvas 2D (no DOM screenshot library),
   // so it works reliably on iOS Safari where html2canvas was failing silently.
-  async function renderQuoteToCanvas(q, themeName, fontOverrideKey, userFontScale, userLineHeightScale) {
+  async function renderQuoteToCanvas(q, themeName, fontOverrideKey, userFontScale, userLineHeightScale, userLetterSpacing) {
     const scaleMul = userFontScale || 1;
     const lineHeightMul = userLineHeightScale || 1;
+    const letterSpacingEm = userLetterSpacing || 0;
     const T = THEME_PAINT[themeName] || THEME_PAINT.mono;
     const W = 1080, H = 1440;
     const scale = W / 420;
@@ -882,27 +919,37 @@
 
     ctx.textBaseline = 'alphabetic';
 
+    function spacedWidth(word, fs) {
+      const spacingPx = letterSpacingEm * fs;
+      let w = 0;
+      for (const ch of word) w += ctx.measureText(ch).width + spacingPx;
+      return w;
+    }
+
     function layoutLines(fs) {
       ctx.font = `${fontWeight} ${fs}px ${fontFamily}`;
       const spaceWidth = ctx.measureText(' ').width;
-      const words = (T.upper ? q.text.toUpperCase() : q.text).split(/\s+/).filter(Boolean);
+      const paragraphs = (T.upper ? q.text.toUpperCase() : q.text).split('\n');
       const lns = [];
-      let line = [];
-      let lineWidth = 0;
-      words.forEach((w) => {
-        const isEmph = emphWord && stripPunct(w) === emphWord;
-        ctx.font = (isEmph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${fs}px ${fontFamily}`;
-        const wWidth = ctx.measureText(w).width;
-        const extra = line.length ? spaceWidth : 0;
-        if (lineWidth + extra + wWidth > maxWidth && line.length) {
-          lns.push({ tokens: line, width: lineWidth });
-          line = [];
-          lineWidth = 0;
-        }
-        line.push({ text: w, emph: isEmph });
-        lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
+      paragraphs.forEach((para) => {
+        const words = para.split(/\s+/).filter(Boolean);
+        let line = [];
+        let lineWidth = 0;
+        words.forEach((w) => {
+          const isEmph = emphWord && stripPunct(w) === emphWord;
+          ctx.font = (isEmph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${fs}px ${fontFamily}`;
+          const wWidth = spacedWidth(w, fs);
+          const extra = line.length ? spaceWidth : 0;
+          if (lineWidth + extra + wWidth > maxWidth && line.length) {
+            lns.push({ tokens: line, width: lineWidth });
+            line = [];
+            lineWidth = 0;
+          }
+          line.push({ text: w, emph: isEmph });
+          lineWidth += (line.length > 1 ? spaceWidth : 0) + wWidth;
+        });
+        lns.push({ tokens: line, width: lineWidth });
       });
-      if (line.length) lns.push({ tokens: line, width: lineWidth });
       return lns;
     }
 
@@ -926,24 +973,30 @@
     const textBlockHeight = lines.length * lineHeight + (hasCredit ? creditGap : 0);
     let y = Math.round(H / 2 - textBlockHeight / 2 + baseFontSize * 0.78);
 
+    const spacingPxAt = (fs) => letterSpacingEm * fs;
+
     lines.forEach((ln) => {
       let x = isPunk ? padX + (maxWidth - ln.width) / 2 : padX;
       ln.tokens.forEach((tok, j) => {
-        const text = tok.text + (j < ln.tokens.length - 1 ? ' ' : '');
         ctx.font = (tok.emph && T.emph === 'italic' ? 'italic ' : '') + `${fontWeight} ${baseFontSize}px ${fontFamily}`;
         ctx.fillStyle = T.text;
-        ctx.fillText(text, x, y);
+        const spacingPx = spacingPxAt(baseFontSize);
+        const wordStartX = x;
+        for (const ch of tok.text) {
+          ctx.fillText(ch, x, y);
+          x += ctx.measureText(ch).width + spacingPx;
+        }
         if (tok.emph && T.emph === 'underline') {
-          const wordW = ctx.measureText(tok.text).width;
+          const wordW = x - wordStartX - spacingPx;
           const underlineY = y + Math.round(baseFontSize * 0.14);
           ctx.strokeStyle = T.text;
           ctx.lineWidth = Math.max(2, Math.round(3 * (scale / 2.571)));
           ctx.beginPath();
-          ctx.moveTo(x, underlineY);
-          ctx.lineTo(x + wordW, underlineY);
+          ctx.moveTo(wordStartX, underlineY);
+          ctx.lineTo(wordStartX + wordW, underlineY);
           ctx.stroke();
         }
-        x += ctx.measureText(text).width;
+        if (j < ln.tokens.length - 1) x += ctx.measureText(' ').width;
       });
       y += lineHeight;
     });
@@ -977,6 +1030,8 @@
 
   const LINE_HEIGHT_MIN = 0.6;
   const LINE_HEIGHT_MAX = 1.6;
+  const LETTER_SPACING_MIN = -0.02;
+  const LETTER_SPACING_MAX = 0.08;
 
   // Rough starting estimate from length (fast first guess), refined below by
   // actually measuring the rendered block against the card so it never clips.
@@ -997,6 +1052,7 @@
     const baseLineRatio = isPunkTheme ? 0.84 : (isMonoTheme ? 1.0 : 1.22);
     quoteText.style.fontSize = size + 'px';
     quoteText.style.lineHeight = (baseLineRatio * lineHeightScale).toFixed(3);
+    quoteText.style.letterSpacing = letterSpacingScale + 'em';
     const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
     let guard = 0;
     while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 60) {
@@ -1032,6 +1088,19 @@
     if (slider && parseFloat(slider.value) !== lineHeightScale) slider.value = lineHeightScale;
   }
 
+  function setLetterSpacingScale(value) {
+    letterSpacingScale = Math.min(LETTER_SPACING_MAX, Math.max(LETTER_SPACING_MIN, value));
+    localStorage.setItem('clarity-letter-spacing', String(letterSpacingScale));
+    applyPunkFontSize();
+    updateLetterSpacingLabel();
+  }
+  function updateLetterSpacingLabel() {
+    const label = document.getElementById('letter-spacing-label');
+    if (label) label.textContent = letterSpacingScale.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') || '0';
+    const slider = document.getElementById('letter-spacing-slider');
+    if (slider && parseFloat(slider.value) !== letterSpacingScale) slider.value = letterSpacingScale;
+  }
+
   const fontSwitch = document.getElementById('font-switch');
   function applyFontOverride(key) {
     activeFontOverride = key || '';
@@ -1059,7 +1128,7 @@
   }
 
   function render(q) {
-    quoteText.innerHTML = emphasize(q.text);
+    quoteText.innerHTML = emphasize(q.text).replace(/\n/g, '<br>');
     const showCredit = q.credit && q.credit !== '@drewxbrown';
     quoteCredit.textContent = showCredit ? ('— ' + q.credit) : '';
     applyPunkFontSize();
@@ -1133,6 +1202,23 @@
     updateSaveBtn();
   };
 
+  const editBtn = document.getElementById('edit-btn');
+  const quoteEditInput = document.getElementById('quote-edit-input');
+  editBtn.onclick = () => {
+    if (!current) return;
+    if (card.classList.contains('editing')) {
+      current.text = quoteEditInput.value.trim() || current.text;
+      render(current);
+      card.classList.remove('editing');
+      editBtn.textContent = '✎';
+    } else {
+      quoteEditInput.value = current.text;
+      card.classList.add('editing');
+      editBtn.textContent = '✓';
+      quoteEditInput.focus();
+    }
+  };
+
   let overlayOriginalParent = null;
   let overlayOriginalNext = null;
 
@@ -1180,7 +1266,7 @@
     // Draw the shareable image ourselves (no DOM-screenshot library), so it
     // works reliably on iOS Safari instead of failing/timing out silently.
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale, letterSpacingScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -1234,7 +1320,7 @@
   async function downloadQuoteImage() {
     if (!current) return;
     try {
-      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale);
+      const canvas = await renderQuoteToCanvas(current, card.dataset.theme || 'mono', activeFontOverride, fontScale, lineHeightScale, letterSpacingScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no blob');
       const fileName = `clarity-quote-${Date.now()}.jpg`;
@@ -1377,8 +1463,11 @@
   fontScale = isNaN(savedScale) ? 1 : Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, savedScale));
   const savedLineHeight = parseFloat(localStorage.getItem('clarity-line-height'));
   lineHeightScale = isNaN(savedLineHeight) ? 1 : Math.min(LINE_HEIGHT_MAX, Math.max(LINE_HEIGHT_MIN, savedLineHeight));
+  const savedLetterSpacing = parseFloat(localStorage.getItem('clarity-letter-spacing'));
+  letterSpacingScale = isNaN(savedLetterSpacing) ? 0 : Math.min(LETTER_SPACING_MAX, Math.max(LETTER_SPACING_MIN, savedLetterSpacing));
   updateFontScaleLabel();
   updateLineHeightLabel();
+  updateLetterSpacingLabel();
   applyPunkFontSize();
 
   document.getElementById('font-scale-down').addEventListener('click', () => {
@@ -1392,6 +1481,9 @@
   });
   document.getElementById('line-height-slider').addEventListener('input', (e) => {
     setLineHeightScale(parseFloat(e.target.value));
+  });
+  document.getElementById('letter-spacing-slider').addEventListener('input', (e) => {
+    setLetterSpacingScale(parseFloat(e.target.value));
   });
 
   const customTextInput = document.getElementById('custom-text-input');
