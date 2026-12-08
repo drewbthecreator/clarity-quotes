@@ -501,3 +501,25 @@ QUOTES.push(
   { text: "Peace that depends on you staying quiet isn't peace.", category: "relationships" },
   { text: "You can start over without pretending the past didn't happen.", category: "mindset" }
 );
+
+// ---- Bold statements (uncredited originals) ----
+QUOTES.push(
+  { text: "Stop negotiating your standards down to keep the peace.", category: "relationships" },
+  { text: "If you have to shrink to keep them, it was never a fit.", category: "relationships" },
+  { text: "Say the hard thing now. Silence doesn't save relationships, it delays the ending.", category: "relationships" },
+  { text: "You can't fix what you won't name out loud.", category: "mindset" },
+  { text: "Stop waiting for them to change. Start watching what they do.", category: "relationships" },
+  { text: "The red flag was never subtle. You were just hopeful.", category: "relationships" },
+  { text: "You don't need closure. You need to stop calling.", category: "relationships" },
+  { text: "Quit romanticizing someone who made you beg to be chosen.", category: "selfworth" },
+  { text: "They never ask what broke you. Just why you're still guarded.", category: "mindset" },
+  { text: "Nobody wants the apology. They want the change.", category: "relationships" },
+  { text: "You weren't too much. You were just honest with the wrong person.", category: "selfworth" },
+  { text: "Soft, but not naive.", category: "selfworth" },
+  { text: "Healed, not numb.", category: "selfworth" },
+  { text: "Present, not available.", category: "selfworth" },
+  { text: "Loved. Not chased.", category: "selfworth" },
+  { text: "One day you'll realize you stopped explaining your peace to people who broke it.", category: "selfworth" },
+  { text: "The bravest thing you can say is 'this isn't working anymore.'", category: "relationships" },
+  { text: "You can love someone and still leave them where they left you.", category: "relationships" }
+);
