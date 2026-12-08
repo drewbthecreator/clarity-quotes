@@ -253,7 +253,7 @@
     font-weight:700;
     letter-spacing:0.02em;
     color:#ffffff;
-    opacity:1;
+    opacity:0.65;
     text-align:right;
   }
   #card[data-theme="mono-inverse"] #card-handle,
@@ -348,6 +348,16 @@
   }
   .toggle-stack .section-toggle{
     width:100%;
+  }
+  .stack-label{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--warm-white);
+    opacity:0.55;
+    text-align:center;
+    margin:4px 0 -2px;
   }
   .section-toggle{
     display:flex;
@@ -725,6 +735,7 @@
   <div class="toggle-stack">
     <button class="section-toggle" id="blank-slide-btn">BLANK SLIDE<span class="toggle-icon">✎</span></button>
     <button class="section-toggle" id="edit-toggle">EDIT TEXT<span class="toggle-icon">✎</span></button>
+    <div class="stack-label">MAKE IT PRETY</div>
     <button class="section-toggle" id="font-toggle">FUCKIN FONTS<span class="toggle-icon">+</span></button>
     <button class="section-toggle" id="category-toggle">FUCK WE TALKIN BOUT<span class="toggle-icon">+</span></button>
   </div>
@@ -1045,7 +1056,9 @@
     ctx.font = `700 ${handleFontSize}px ${handleFamily}`;
     ctx.textAlign = 'right';
     ctx.fillStyle = (themeName === 'mono-inverse' || themeName === 'color-inverse') ? '#000000' : '#ffffff';
+    ctx.globalAlpha = 0.65;
     ctx.fillText('DREW BROWN', W - Math.round(14 * scale), H - Math.round(30 * scale));
+    ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
 
     return canvas;
