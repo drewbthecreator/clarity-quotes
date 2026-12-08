@@ -28,7 +28,7 @@
     --vintage-dark:#8F3717;
     --theme-bg:#0a0a0a;
     --theme-text:#F3EFE8;
-    --theme-credit:#8A8378;
+    --theme-credit:#C9C2B4;
     --theme-accent:#5A564E;
     --theme-font: 'Instrument Serif', Georgia, serif;
   }
@@ -59,7 +59,7 @@
     --theme-credit:#241D1A;
     --theme-accent:#241D1A;
     --theme-font: 'Bagel Fat One', cursive;
-    padding:28px 14px;
+    padding:20px 10px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;}
@@ -565,7 +565,7 @@
     ctx.fillRect(0, 0, W, H);
     addGrain(ctx, W, H, themeName === 'punk' ? 22 : 10);
 
-    const padX = Math.round((isPunk ? 14 : 40) * scale);
+    const padX = Math.round((isPunk ? 10 : 40) * scale);
     const maxWidth = W - 2 * padX;
     const lineHeight = Math.round(baseFontSize * (isPunk ? 0.84 : 1.22));
 
@@ -641,11 +641,11 @@
 
   function punkFontSizeFor(text) {
     const len = (text || '').length;
-    if (len <= 50) return 46;
-    if (len <= 80) return 38;
-    if (len <= 115) return 32;
-    if (len <= 150) return 27;
-    return 23;
+    if (len <= 50) return 64;
+    if (len <= 80) return 52;
+    if (len <= 115) return 43;
+    if (len <= 150) return 36;
+    return 30;
   }
 
   function applyPunkFontSize() {
