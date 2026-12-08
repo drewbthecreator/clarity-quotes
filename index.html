@@ -301,7 +301,7 @@
   .image-row{
     width:100%;
     max-width:420px;
-    margin:14px auto 0;
+    margin:6px auto 0;
     padding:0 20px;
     display:flex;
     align-items:center;
@@ -341,6 +341,7 @@
     flex-direction:column;
     align-items:center;
     gap:16px;
+    margin-top:36px;
     padding:0 20px 20px;
   }
   .filters{
@@ -380,34 +381,36 @@
     align-items:center;
     justify-content:space-between;
     gap:8px;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.22);
-    border-radius:999px;
+    background:#9c3c29;
+    border:2px solid #1A1A1A;
+    border-radius:4px;
     font-family:inherit;
     font-size:15px;
     font-weight:800;
     letter-spacing:0.04em;
     text-transform:uppercase;
-    color:var(--warm-white);
+    color:#1A1A1A;
     cursor:pointer;
     padding:12px 16px;
-    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    box-shadow:5px 5px 0 #1A1A1A;
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
   }
   .section-toggle.open{
-    background:var(--vintage);
-    color:var(--warm-white);
-    border-color:var(--vintage);
+    background:#b74631;
+    color:#1A1A1A;
+    border-color:#1A1A1A;
+  }
+  .section-toggle:active{
+    transform:translate(2px, 2px);
+    box-shadow:3px 3px 0 #1A1A1A;
   }
   .section-toggle .toggle-icon{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    width:22px;
-    height:22px;
     flex:0 0 auto;
-    border-radius:50%;
-    border:1.5px solid currentColor;
-    font-size:13px;
+    font-size:22px;
+    font-weight:800;
     line-height:1;
     transition:transform 0.25s ease;
   }
