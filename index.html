@@ -269,7 +269,7 @@
     display:none;
     width:100%;
     font-family:inherit;
-    font-size:14px;
+    font-size:16px;
     color:var(--theme-text);
     background:rgba(128,128,128,0.12);
     border:1px dashed var(--theme-accent);
@@ -682,6 +682,7 @@
     padding:0;
   }
   #edit-btn{ top:14px; right:14px; font-size:26px; transform:scaleX(-1); }
+  #edit-btn.is-check{ transform:none; }
   footer{
     text-align:center;
     padding-bottom:calc(env(safe-area-inset-bottom,16px) + 28px);
@@ -1467,6 +1468,7 @@
     creditEditInput.value = (current.credit && current.credit !== '@drewxbrown') ? current.credit : '';
     card.classList.add('editing');
     editBtn.textContent = '✓';
+    editBtn.classList.add('is-check');
     quoteEditInput.focus();
   }
   function saveEditMode() {
@@ -1475,6 +1477,7 @@
     render(current);
     card.classList.remove('editing');
     editBtn.textContent = '✎';
+    editBtn.classList.remove('is-check');
     updateSaveBtn();
   }
   editBtn.onclick = () => {
