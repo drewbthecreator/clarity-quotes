@@ -1138,7 +1138,7 @@
     let lineHeight = Math.round(baseFontSize * lineHeightRatio);
     let lines = layoutLines(baseFontSize);
 
-    {
+    if (isPunk) {
       const maxBlockH = H - Math.round(220 * scale);
       let guard = 0;
       while (lines.length * lineHeight > maxBlockH && baseFontSize > Math.round(18 * scale) && guard < 60) {
@@ -1237,12 +1237,14 @@
     quoteText.style.fontSize = size + 'px';
     quoteText.style.lineHeight = (baseLineRatio * lineHeightScale).toFixed(3);
     quoteText.style.letterSpacing = letterSpacingScale + 'em';
-    const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
-    let guard = 0;
-    while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 60) {
-      size -= 2;
-      quoteText.style.fontSize = size + 'px';
-      guard++;
+    if (isPunkTheme) {
+      const maxH = card.clientHeight - 40 - (quoteCredit.textContent ? quoteCredit.offsetHeight + 22 : 0);
+      let guard = 0;
+      while (quoteText.scrollHeight > maxH && size > PUNK_MIN_SIZE && guard < 60) {
+        size -= 2;
+        quoteText.style.fontSize = size + 'px';
+        guard++;
+      }
     }
   }
 
