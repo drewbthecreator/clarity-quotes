@@ -1918,7 +1918,11 @@ QUOTES.push(
   { text: "Just do right by people. Don't worry about if that energy is returned. That's not on you.", credit: "@jxmmi", category: "viral" },
   { text: "If you don't let people experience the consequences of their actions toward you, you'll remain a safe place for their worst behavior.", credit: "@stonebaynyc", category: "directrelationship" },
   { text: "Having a connection from day one, treating each other like more than just something casual before even having a title, that's how great love stories begin.", credit: "@davepuhky", category: "viral" },
-  { text: "We don't heal alone and then enter a relationship fully ready. We heal inside relationships that give our nervous system something new to work with: stability, honesty, and emotional presence.", credit: "@jillianturecki", category: "viral" }
+  { text: "We don't heal alone and then enter a relationship fully ready. We heal inside relationships that give our nervous system something new to work with: stability, honesty, and emotional presence.", credit: "@jillianturecki", category: "viral" },
+  { text: "An underrated joy in life is being genuinely nice to someone who's being rude for no reason.", credit: "Case Kenny", category: "viral" },
+  { text: "I will never forget who came with a lamp when I was in the dark, not to fix me, but to sit with me until I could see again.", credit: "@jayblutri_", category: "viral" },
+  { text: "Your greatest test will be how you handle people who mishandled you.", credit: "@pastor_west", category: "viral" },
+  { text: "Everything you need to know about the way they loved you, is in the way they left you.", credit: "Sahiba", category: "viral" }
 );
 
 QUOTES.push(
